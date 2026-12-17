@@ -83,7 +83,7 @@ export const resume: Resume = {
     phone: '151 7372 0911',
     website: '',
     websiteLabel: '',
-    status: '离职 · 随时到岗',
+    status: '就职机会开放',
     since: '2024',
     summary: [
       '商务英语本科，英语专四 81 分、CET-6 586 分，能无障碍处理英文邮件与跨文化沟通，也掌握入门级日语、韩语和粤语。',

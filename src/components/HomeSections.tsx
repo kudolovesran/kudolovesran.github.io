@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import type { Education, Experience, Profile, SkillGroup } from '../data/resume'
 import { ProjectCard } from './ProjectCard'
 import type { Project } from '../data/resume'
+import { cn } from '../lib/cn'
 import { CheckIcon, CopyIcon, GlobeIcon, MailIcon } from './Icons'
 import { PhoneReveal } from './PhoneReveal'
 
@@ -29,18 +31,75 @@ export function AboutBody({ profile }: { profile: Profile }) {
 }
 
 export function ExperienceList({ items }: { items: Experience[] }) {
+  const listRef = useRef<HTMLOListElement>(null)
+  const [progress, setProgress] = useState(0)
+  const [reached, setReached] = useState(-1)
+
+  // 时间轴跟着滚动生长：经过的节点依次点亮
+  useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion) {
+      setProgress(1)
+      setReached(items.length - 1)
+      return
+    }
+
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const rect = list.getBoundingClientRect()
+      const anchor = window.innerHeight * 0.55
+      const next = Math.min(
+        1,
+        Math.max(0, (anchor - rect.top) / Math.max(rect.height, 1)),
+      )
+      setProgress(next)
+
+      let current = -1
+      list.querySelectorAll<HTMLElement>('[data-timeline-dot]').forEach((dot, index) => {
+        const dotRect = dot.getBoundingClientRect()
+        const center = dotRect.top - rect.top + dotRect.height / 2
+        if (center <= next * rect.height) current = index
+      })
+      setReached(current)
+    }
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [items.length])
+
   return (
-    <ol className="space-y-6">
+    <ol ref={listRef} className="relative space-y-6">
+      <span aria-hidden className="timeline-rail" />
+      <span
+        aria-hidden
+        className="timeline-grow"
+        style={{ transform: `scaleY(${progress})` }}
+      />
+
       {items.map((item, index) => (
         <li key={item.company} className="relative pl-8 sm:pl-9">
-          {index < items.length - 1 && (
-            <span
-              className="absolute top-4 bottom-0 left-[6px] w-px bg-line"
-              aria-hidden
-            />
-          )}
           <span
-            className="absolute top-[10px] left-[2px] size-[9px] rounded-full border-2 border-brand bg-canvas"
+            data-timeline-dot
+            className={cn(
+              'timeline-dot absolute top-[10px] left-[2px] size-[9px] rounded-full border-2',
+              index <= reached && 'is-reached',
+            )}
             aria-hidden
           />
 
@@ -98,16 +157,26 @@ export function SkillsGrid({ groups }: { groups: SkillGroup[] }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {groups.map((group) => (
-        <div key={group.title} className="card p-5">
-          <div className="flex items-baseline justify-between gap-3">
-            <h3 className="text-sm font-semibold">{group.title}</h3>
+        <div
+          key={group.title}
+          className="group/skill card skill-card relative overflow-hidden p-5"
+        >
+          <div className="relative z-10 flex items-baseline justify-between gap-3">
+            <h3 className="flex items-center gap-2 text-sm font-semibold">
+              <span className="size-1.5 rounded-full bg-brand/60 transition-transform duration-300 group-hover/skill:scale-150" />
+              {group.title}
+            </h3>
             <span className="font-mono text-[10px] tracking-[0.14em] text-ink-3 uppercase">
               {group.en}
             </span>
           </div>
-          <div className="mt-3.5 flex flex-wrap gap-1.5">
-            {group.items.map((item) => (
-              <span key={item} className="chip">
+          <div className="relative z-10 mt-3.5 flex flex-wrap gap-1.5">
+            {group.items.map((item, index) => (
+              <span
+                key={item}
+                className="chip skill-chip"
+                style={{ '--i': index } as CSSProperties}
+              >
                 {item}
               </span>
             ))}

@@ -411,6 +411,127 @@
   }
 }
 
+/* ---------- 经历时间轴 ---------- */
+
+.timeline-rail,
+.timeline-grow {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 6px;
+  width: 1px;
+  border-radius: 999px;
+}
+
+.timeline-rail {
+  background: var(--c-line);
+}
+
+.timeline-grow {
+  background: linear-gradient(to bottom, var(--c-brand), var(--c-brand-2));
+  transform-origin: top;
+  will-change: transform;
+}
+
+.timeline-dot {
+  border-color: var(--c-brand);
+  background: var(--c-bg);
+  transition:
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.timeline-dot.is-reached {
+  background: var(--c-brand);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--c-brand) 14%, transparent);
+}
+
+/* ---------- 成果卡片聚光灯 ---------- */
+
+.spotlight-card {
+  isolation: isolate;
+}
+
+.spotlight-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    color-mix(in oklab, var(--c-brand) 18%, transparent),
+    transparent 68%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.spotlight-card:hover .spotlight-glow {
+  opacity: 1;
+}
+
+/* ---------- 专长微交互 ---------- */
+
+.skill-card {
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skill-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-brand), var(--c-brand-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skill-card:hover {
+  border-color: color-mix(in oklab, var(--c-brand) 35%, var(--c-line));
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -26px var(--c-brand-glow);
+}
+
+.skill-card:hover::after {
+  transform: scaleX(1);
+}
+
+.skill-chip {
+  animation: chip-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 28ms);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--c-brand) 55%, var(--c-line));
+  background: var(--c-brand-soft);
+  color: var(--c-brand);
+}
+
+.skill-chip:active {
+  transform: translateY(0) scale(0.97);
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- 打印：一页干净的 A4 简历 ---------- */
 
 @media print {
@@ -452,6 +573,24 @@
   .aurora,
   .dotgrid {
     display: none !important;
+  }
+
+  .timeline-grow {
+    transform: scaleY(1) !important;
+  }
+
+  .timeline-dot {
+    background: var(--c-brand) !important;
+    box-shadow: none !important;
+  }
+
+  .spotlight-glow {
+    display: none !important;
+  }
+
+  .skill-chip {
+    animation: none !important;
+    transform: none !important;
   }
 
   main {
@@ -510,5 +649,23 @@
 
   .page-in {
     animation: none !important;
+  }
+
+  .timeline-grow {
+    transition: none;
+  }
+
+  .skill-chip {
+    animation: none !important;
+  }
+
+  .skill-chip:hover,
+  .skill-card:hover {
+    transform: none;
+  }
+
+  .skill-card::after,
+  .spotlight-glow {
+    transition: none;
   }
 }

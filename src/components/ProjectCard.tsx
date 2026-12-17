@@ -7,8 +7,15 @@ export function ProjectCard({ project }: { project: Project }) {
     <Link
       to="/work/$slug"
       params={{ slug: project.slug }}
-      className="group card card-hover flex flex-col overflow-hidden"
+      onPointerMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect()
+        event.currentTarget.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
+        event.currentTarget.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
+      }}
+      className="group card card-hover spotlight-card relative flex flex-col overflow-hidden"
     >
+      <span aria-hidden className="spotlight-glow" />
+
       <div
         className="relative h-24 overflow-hidden"
         style={{
@@ -24,7 +31,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
+      <div className="relative flex flex-1 flex-col p-5">
         <h3 className="font-semibold tracking-tight">{project.name}</h3>
         <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">{project.tagline}</p>
 
