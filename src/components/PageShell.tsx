@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import { PAGES, type PageMeta } from '../lib/pages'
+import { PageIcon } from './PageIcon'
 import { PageNav } from './PageNav'
 import { ArrowLeftIcon, ArrowRightIcon } from './Icons'
 
@@ -18,18 +19,21 @@ export function PageShell({ page, children }: PageShellProps) {
     <div className="mx-auto max-w-[1152px] px-5 pt-10 pb-20 sm:px-6">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_200px] lg:gap-16">
         <div className="min-w-0">
-          <header className="rise mb-8">
-            <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-ink-3 uppercase">
-              <span className="text-brand">{page.no}</span>
-              <span className="h-3 w-px bg-line-strong" />
-              {page.en}
-            </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {page.label}
-            </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-2">
-              {page.blurb}
-            </p>
+          <header className="rise mb-8 flex items-start gap-4">
+            <PageIcon id={page.id} />
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-ink-3 uppercase">
+                <span className="text-brand">{page.no}</span>
+                <span className="h-3 w-px bg-line-strong" />
+                {page.en}
+              </p>
+              <h1 className="mt-2.5 text-3xl font-semibold tracking-tight sm:text-4xl">
+                {page.label}
+              </h1>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-2">
+                {page.blurb}
+              </p>
+            </div>
           </header>
 
           <div className="page-in space-y-6">{children}</div>

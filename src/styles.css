@@ -553,6 +553,77 @@
   animation: pulse 0.9s ease-in-out;
 }
 
+/* ---------- 页面动态图标 ---------- */
+
+.page-icon {
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.page-icon svg {
+  overflow: visible;
+  animation: page-icon-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-icon:hover {
+  border-color: color-mix(in oklab, var(--c-brand) 45%, var(--c-line));
+  background: var(--c-brand-soft);
+  box-shadow: 0 12px 26px -20px var(--c-brand-glow);
+}
+
+.icon-needle,
+.icon-handle,
+.icon-layer,
+.icon-spark,
+.icon-tassel,
+.icon-flap {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-icon:hover .icon-needle {
+  transform: rotate(32deg);
+}
+
+.page-icon:hover .icon-handle {
+  transform: translateY(-2px);
+}
+
+.page-icon:hover .icon-layer-2 {
+  transform: translateY(1.4px);
+}
+
+.page-icon:hover .icon-layer-3 {
+  transform: translateY(2.8px);
+}
+
+.page-icon:hover .icon-spark {
+  transform: rotate(90deg) scale(1.06);
+}
+
+.page-icon:hover .icon-tassel {
+  transform-origin: center top;
+  transform: rotate(18deg);
+}
+
+.page-icon:hover .icon-flap {
+  transform: translateY(-1.4px);
+}
+
+@keyframes page-icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ---------- 打印：一页干净的 A4 简历 ---------- */
 
 @media print {
@@ -619,6 +690,10 @@
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .page-icon {
+    display: none !important;
   }
 
   main {
@@ -700,5 +775,28 @@
   .edu-card:hover .edu-school,
   .edu-honor:hover .edu-dash {
     animation: none;
+  }
+
+  .page-icon svg {
+    animation: none !important;
+  }
+
+  .icon-needle,
+  .icon-handle,
+  .icon-layer,
+  .icon-spark,
+  .icon-tassel,
+  .icon-flap {
+    transition: none;
+  }
+
+  .page-icon:hover .icon-needle,
+  .page-icon:hover .icon-handle,
+  .page-icon:hover .icon-layer-2,
+  .page-icon:hover .icon-layer-3,
+  .page-icon:hover .icon-spark,
+  .page-icon:hover .icon-tassel,
+  .page-icon:hover .icon-flap {
+    transform: none;
   }
 }
