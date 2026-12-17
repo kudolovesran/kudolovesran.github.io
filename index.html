@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="祁婧 · AI 工作流维护 · 简历。把重复的环节，做成可复用的流程。" />
+    <meta name="theme-color" content="#f0851f" />
+    <title>祁婧 · AI 工作流维护</title>
+    <script>
+      // 在首屏渲染前确定主题与配色，避免闪白、闪色
+      ;(() => {
+        try {
+          const stored = localStorage.getItem('resume-theme') || 'auto'
+          const dark =
+            stored === 'dark' ||
+            (stored === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+          const accent = localStorage.getItem('resume-accent')
+          if (accent) document.documentElement.dataset.accent = accent
+        } catch {
+          /* ignore */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+import { Link } from '@tanstack/react-router'
+import type { Project } from '../data/resume'
+import { ArrowRightIcon } from './Icons'
+
+export function ProjectCard({ project }: { project: Project }) {
+  return (
+    <Link
+      to="/work/$slug"
+      params={{ slug: project.slug }}
+      className="group card card-hover flex flex-col overflow-hidden"
+    >
+      <div
+        className="relative h-24 overflow-hidden"
+        style={{
+          backgroundImage: `linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]})`,
+        }}
+      >
+        <div className="dotgrid opacity-20" aria-hidden />
+        <span className="absolute top-3 left-4 font-mono text-[10px] tracking-[0.16em] text-white/85 uppercase">
+          {project.year} · {project.role}
+        </span>
+        <span className="absolute right-4 bottom-2 text-3xl opacity-90 transition duration-300 group-hover:scale-110">
+          {project.glyph}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="font-semibold tracking-tight">{project.name}</h3>
+        <p className="mt-1.5 text-[13px] leading-relaxed text-ink-2">{project.tagline}</p>
+
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <span key={tag} className="chip">
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <span className="mt-auto flex items-center gap-1.5 pt-4 text-[13px] text-ink-3 transition group-hover:text-brand">
+          查看详情
+          <ArrowRightIcon className="size-3.5 transition group-hover:translate-x-0.5" />
+        </span>
+      </div>
+    </Link>
+  )
+}
