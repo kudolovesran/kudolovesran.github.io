@@ -546,6 +546,13 @@
   }
 }
 
+/* ---------- 教育页悬停强调（调用 Animate.css 的 pulse） ---------- */
+
+.edu-card:hover .edu-school,
+.edu-honor:hover .edu-dash {
+  animation: pulse 0.9s ease-in-out;
+}
+
 /* ---------- 打印：一页干净的 A4 简历 ---------- */
 
 @media print {
@@ -604,6 +611,13 @@
 
   .skill-chip {
     animation: none !important;
+    transform: none !important;
+  }
+
+  .edu-card,
+  .edu-honor {
+    animation: none !important;
+    opacity: 1 !important;
     transform: none !important;
   }
 
@@ -681,5 +695,10 @@
   .skill-card::after,
   .spotlight-glow {
     transition: none;
+  }
+
+  .edu-card:hover .edu-school,
+  .edu-honor:hover .edu-dash {
+    animation: none;
   }
 }

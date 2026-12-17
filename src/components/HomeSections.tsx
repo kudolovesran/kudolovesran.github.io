@@ -197,9 +197,13 @@ export function EducationBody({
   return (
     <div className="space-y-3">
       {education.map((item) => (
-        <div key={item.school} className="card p-5">
+        <div
+          key={item.school}
+          className="edu-card card animate__animated animate__fadeInUp p-5"
+          style={{ '--animate-duration': '0.7s' } as CSSProperties}
+        >
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h3 className="font-semibold tracking-tight">{item.school}</h3>
+            <h3 className="edu-school font-semibold tracking-tight">{item.school}</h3>
             <span className="text-sm text-ink-2">{item.degree}</span>
             <span className="ml-auto font-mono text-[11px] text-ink-3">
               {item.period}
@@ -210,12 +214,21 @@ export function EducationBody({
       ))}
 
       <ul className="grid gap-1.5 pl-1">
-        {honors.map((honor) => (
+        {honors.map((honor, index) => (
           <li
             key={honor}
-            className="flex items-start gap-2.5 text-[13.5px] text-ink-2"
+            className="edu-honor animate__animated animate__fadeIn flex items-start gap-2.5 text-[13.5px] text-ink-2"
+            style={
+              {
+                animationDelay: `${160 + index * 80}ms`,
+                '--animate-duration': '0.5s',
+              } as CSSProperties
+            }
           >
-            <span className="mt-2.5 h-px w-3 shrink-0 bg-line-strong" aria-hidden />
+            <span
+              className="edu-dash mt-2.5 h-px w-3 shrink-0 bg-line-strong"
+              aria-hidden
+            />
             {honor}
           </li>
         ))}
