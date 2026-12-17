@@ -32,7 +32,7 @@ export function PageShell({ page, children }: PageShellProps) {
             </p>
           </header>
 
-          <div className="space-y-6">{children}</div>
+          <div className="page-in space-y-6">{children}</div>
 
           <nav
             aria-label="翻页"

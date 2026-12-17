@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { resume } from '../data/resume'
 import { cn } from '../lib/cn'
 import { openPalette } from '../lib/palette'
@@ -16,7 +16,36 @@ export function SiteNav() {
   const { resolved, toggleTheme } = useTheme()
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const [menuOpen, setMenuOpen] = useState(false)
+  const [marker, setMarker] = useState<{ left: number; width: number } | null>(null)
+  const navRef = useRef<HTMLElement>(null)
   const active = findPageByPath(pathname)?.id ?? null
+
+  // 让下划线滑到当前页面，而不是每项各自淡入淡出
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    if (!nav) return
+
+    const link = active
+      ? nav.querySelector<HTMLElement>(`[data-nav-id="${active}"]`)
+      : null
+    if (!link) {
+      setMarker(null)
+      return
+    }
+
+    const sync = () => {
+      // 下划线只覆盖文字宽度，视觉上比整块按钮更轻
+      setMarker({
+        left: link.offsetLeft + 12,
+        width: Math.max(link.offsetWidth - 24, 8),
+      })
+    }
+
+    sync()
+    const observer = new ResizeObserver(sync)
+    observer.observe(nav)
+    return () => observer.disconnect()
+  }, [active, pathname])
 
   useEffect(() => {
     setMenuOpen(false)
@@ -51,29 +80,40 @@ export function SiteNav() {
             </span>
           </Link>
 
-          <nav className="ml-4 hidden items-center gap-0.5 md:flex" aria-label="页面导航">
+          <nav
+            ref={navRef}
+            className="relative ml-4 hidden items-center gap-0.5 md:flex"
+            aria-label="页面导航"
+          >
             {PAGES.map((page) => {
               const on = active === page.id
               return (
                 <Link
                   key={page.id}
                   to={page.to}
+                  data-nav-id={page.id}
                   aria-current={on ? 'page' : undefined}
                   className={cn(
-                    'relative rounded-md px-3 py-1.5 text-sm transition',
+                    'group relative rounded-lg px-3 py-1.5 text-sm transition-colors duration-200',
                     on ? 'text-brand' : 'text-ink-2 hover:text-ink',
                   )}
                 >
-                  {page.label}
+                  <span className="relative z-10">{page.label}</span>
                   <span
-                    className={cn(
-                      'absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-brand transition-opacity',
-                      on ? 'opacity-100' : 'opacity-0',
-                    )}
+                    aria-hidden
+                    className="absolute inset-0 rounded-lg bg-brand-soft opacity-0 transition-opacity duration-200 group-hover:opacity-70"
                   />
                 </Link>
               )
             })}
+
+            {marker && (
+              <span
+                aria-hidden
+                className="nav-marker pointer-events-none absolute bottom-0 h-0.5 rounded-full bg-brand"
+                style={{ left: marker.left, width: marker.width }}
+              />
+            )}
           </nav>
 
           <div className="ml-auto flex items-center gap-1">
@@ -115,22 +155,32 @@ export function SiteNav() {
         <ScrollProgress />
 
         {menuOpen && (
-          <div className="absolute inset-x-0 top-full border-b border-line bg-canvas px-5 py-3 shadow-lg md:hidden">
+          <div className="palette-in absolute inset-x-0 top-full border-b border-line bg-canvas px-5 py-3 shadow-lg md:hidden">
             <nav className="grid gap-1" aria-label="移动端导航">
-              {PAGES.map((page) => {
+              {PAGES.map((page, index) => {
                 const on = active === page.id
                 return (
                   <Link
                     key={page.id}
                     to={page.to}
                     aria-current={on ? 'page' : undefined}
+                    style={{ animationDelay: `${40 + index * 28}ms` }}
                     className={cn(
-                      'flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition',
-                      on ? 'bg-brand-soft text-brand' : 'text-ink-2 hover:bg-soft',
+                      'menu-item-in flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors duration-200',
+                      on ? 'bg-brand-soft text-brand' : 'text-ink-2 hover:bg-soft hover:text-ink',
                     )}
                   >
                     <span>{page.label}</span>
-                    <span className="font-mono text-[10px] text-ink-3">{page.en}</span>
+                    <span className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] text-ink-3">{page.en}</span>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          'h-px w-3 bg-brand transition-opacity duration-200',
+                          on ? 'opacity-100' : 'opacity-0',
+                        )}
+                      />
+                    </span>
                   </Link>
                 )
               })}
