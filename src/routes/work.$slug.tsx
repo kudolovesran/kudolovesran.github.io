@@ -64,12 +64,13 @@ function ProjectPage() {
       </header>
 
       <div
-        className="relative mt-8 h-40 overflow-hidden rounded-2xl sm:h-52"
-        style={{
-          backgroundImage: `linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]})`,
-        }}
+        className={`work-tone work-tone-${project.tone} relative mt-8 h-40 overflow-hidden rounded-2xl sm:h-52`}
       >
         <div className="dotgrid opacity-20" aria-hidden />
+        <span
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/15 to-transparent"
+        />
         <span className="absolute top-4 left-5 font-mono text-[10px] tracking-[0.16em] text-white/85 uppercase">
           selected work
         </span>

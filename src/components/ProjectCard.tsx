@@ -17,12 +17,13 @@ export function ProjectCard({ project }: { project: Project }) {
       <span aria-hidden className="spotlight-glow" />
 
       <div
-        className="relative h-24 overflow-hidden"
-        style={{
-          backgroundImage: `linear-gradient(135deg, ${project.accent[0]}, ${project.accent[1]})`,
-        }}
+        className={`work-tone work-tone-${project.tone} relative h-24 overflow-hidden`}
       >
         <div className="dotgrid opacity-20" aria-hidden />
+        <span
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/15 to-transparent"
+        />
         <span className="absolute top-3 left-4 font-mono text-[10px] tracking-[0.16em] text-white/85 uppercase">
           {project.year} · {project.role}
         </span>

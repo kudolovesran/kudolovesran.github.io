@@ -39,7 +39,7 @@ export type Project = {
   year: string
   role: string
   glyph: string
-  accent: [string, string]
+  tone: 0 | 1 | 2
   tagline: string
   tags: string[]
   background: string
@@ -201,7 +201,7 @@ export const resume: Resume = {
       year: '2026',
       role: '独立负责',
       glyph: '✈️',
-      accent: ['#0e9f8e', '#5fd3c1'],
+      tone: 0,
       tagline: '把每天重复查的航线，整理成一套能直接套用的报价模板。',
       tags: ['Eterm', '报价模板', '客户跟进', '成本优化'],
       background:
@@ -227,7 +227,7 @@ export const resume: Resume = {
       year: '2025',
       role: '主责',
       glyph: '💬',
-      accent: ['#7c5cff', '#b49bff'],
+      tone: 1,
       tagline: '渠道多、语言杂，就用一套模板把回复速度和口径都稳住。',
       tags: ['WhatsApp', '邮件', '询盘', '话术库'],
       background:
@@ -253,7 +253,7 @@ export const resume: Resume = {
       year: '2026',
       role: '独立实践',
       glyph: '🤖',
-      accent: ['#f0851f', '#ffb347'],
+      tone: 2,
       tagline: '把「分类—提取—回复—记录」串成一条能跑通的流程。',
       tags: ['Coze', 'Dify', '提示词', '飞书多维表格'],
       background:
