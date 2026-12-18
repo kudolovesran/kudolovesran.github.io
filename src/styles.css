@@ -222,63 +222,15 @@
 
 @layer components {
   .kbd {
-    @apply inline-flex h-5 min-w-5 items-center justify-center border border-line bg-canvas px-1.5 font-mono text-[10px] leading-none text-ink-3;
-    border-radius: 0;
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-line bg-canvas px-1.5 font-mono text-[10px] leading-none text-ink-3;
   }
 
   .chip {
-    @apply inline-flex items-center border border-line bg-soft px-2.5 py-0.5 font-mono text-[11px] whitespace-nowrap text-ink-2;
-    border-radius: 0;
+    @apply inline-flex items-center rounded-full border border-line bg-soft px-2.5 py-0.5 font-mono text-[11px] whitespace-nowrap text-ink-2;
   }
 
   .card-hover {
-    @apply transition duration-200 ease-out hover:-translate-y-1 hover:border-brand/60 hover:shadow-[0_22px_45px_-26px_var(--c-brand-glow)];
-  }
-
-  .btn-shine {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    height: 2.5rem;
-    padding: 0 1.25rem;
-    overflow: hidden;
-    border-radius: 999px;
-    background: var(--c-brand);
-    color: var(--c-on-brand);
-    font-size: 0.875rem;
-    font-weight: 500;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-    box-shadow: 0 10px 24px -14px var(--c-brand-glow);
-  }
-
-  .btn-shine::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      110deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.45) 50%,
-      transparent 70%
-    );
-    transform: translateX(-120%);
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .btn-shine:hover::after {
-    transform: translateX(120%);
-  }
-
-  .btn-shine:hover {
-    transform: translateY(-1px);
-  }
-
-  .btn-shine:active {
-    transform: translateY(0) scale(0.98);
+    @apply transition duration-200 ease-out hover:border-brand/60;
   }
 }
 
@@ -469,8 +421,8 @@
   display: inline-block;
   width: 6px;
   height: 6px;
-  border-radius: 0;
-  background: var(--c-ink);
+  border-radius: 999px;
+  background: var(--c-brand);
 }
 
 .status-dot::after {
@@ -478,7 +430,7 @@
   position: absolute;
   inset: -3px;
   border-radius: 0;
-  border: 1px solid color-mix(in oklab, var(--c-ink) 35%, transparent);
+  border: 1px solid color-mix(in oklab, var(--c-brand) 45%, transparent);
   animation: ping 2.4s ease-out infinite;
 }
 
@@ -511,13 +463,13 @@
 }
 
 .timeline-grow {
-  background: var(--c-ink);
+  background: linear-gradient(to bottom, var(--c-brand), var(--c-brand-2));
   transform-origin: top;
   will-change: transform;
 }
 
 .timeline-dot {
-  border-color: var(--c-ink);
+  border-color: var(--c-brand);
   background: var(--c-bg);
   transition:
     background-color 0.35s ease,
@@ -525,8 +477,8 @@
 }
 
 .timeline-dot.is-reached {
-  background: var(--c-ink);
-  box-shadow: none;
+  background: var(--c-brand);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--c-brand) 14%, transparent);
 }
 
 /* ---------- 成果卡片配色：全部取自当前主题 ---------- */
@@ -588,17 +540,13 @@
 }
 
 .skill-card:hover {
-  border-color: var(--c-ink);
+  border-color: color-mix(in oklab, var(--c-brand) 55%, var(--c-line));
   transform: none;
-  box-shadow: none;
+  box-shadow: 0 18px 40px -32px var(--c-brand-glow);
 }
 
 .skill-card:hover::after {
   transform: scaleX(1);
-}
-
-.skill-card::after {
-  background: var(--c-ink);
 }
 
 .skill-chip {
@@ -613,9 +561,9 @@
 
 .skill-chip:hover {
   transform: none;
-  border-color: var(--c-ink);
-  background: var(--c-ink);
-  color: var(--c-bg);
+  border-color: var(--c-brand);
+  background: var(--c-soft);
+  color: var(--c-brand);
 }
 
 .skill-chip:active {
@@ -665,10 +613,10 @@
 }
 
 .page-icon:hover {
-  border-color: var(--c-ink);
-  background: var(--c-ink);
-  color: var(--c-bg);
-  box-shadow: none;
+  border-color: var(--c-brand);
+  background: var(--c-soft);
+  color: var(--c-brand);
+  box-shadow: 0 10px 26px -20px var(--c-brand-glow);
 }
 
 .icon-needle,
@@ -724,23 +672,6 @@
 
 /* ---------- 编辑部 / 技术图纸风格 ---------- */
 
-/* 全站方角：统一去掉圆角 */
-@layer utilities {
-  .rounded-sm,
-  .rounded-md,
-  .rounded-lg,
-  .rounded-xl,
-  .rounded-2xl,
-  .rounded-3xl,
-  .rounded-full {
-    border-radius: 0 !important;
-  }
-}
-
-.sheet-grid {
-  display: none;
-}
-
 body {
   background-image: linear-gradient(
     to right,
@@ -767,39 +698,64 @@ body {
   display: none !important;
 }
 
-/* 卡片：不浮起、不投影，只加深边框 */
+/* 卡片：不填充，悬停时用主题色描边 */
 .card-hover {
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-hover:hover {
   transform: none;
-  border-color: var(--c-ink);
-  box-shadow: none;
+  border-color: color-mix(in oklab, var(--c-brand) 55%, var(--c-line));
+  box-shadow: 0 18px 40px -32px var(--c-brand-glow);
 }
 
-/* 成果封面：黑白图纸，而不是彩色渐变 */
-.work-tone-0,
-.work-tone-1,
-.work-tone-2 {
-  background-color: var(--c-ink);
+/* 成果封面：主题色渐变 + 图纸网格 */
+.work-tone {
+  color: #ffffff;
+}
+
+.work-tone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 18px 18px;
-  color: var(--c-bg);
 }
 
-/* Uiverse 按钮改成方角反白，不再有高光扫过 */
+.work-tone-0 {
+  background-image: linear-gradient(135deg, var(--c-brand), var(--c-brand-3));
+}
+
+.work-tone-1 {
+  background-image: linear-gradient(150deg, var(--c-brand-3), var(--c-brand-2));
+}
+
+.work-tone-2 {
+  background-image: linear-gradient(120deg, var(--c-brand), var(--c-brand-2));
+}
+
+/* Uiverse 按钮：主题色描边，悬停不填充 */
 .btn-shine {
-  border: 1px solid var(--c-ink);
-  border-radius: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--c-brand);
+  border-radius: 999px;
   background: transparent;
-  color: var(--c-ink);
+  color: var(--c-brand);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
-  height: 40px;
+  letter-spacing: 0.06em;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
   box-shadow: none;
 }
 
@@ -808,19 +764,15 @@ body {
 }
 
 .btn-shine:hover {
-  background: var(--c-ink);
-  color: var(--c-bg);
+  background: transparent;
+  color: var(--c-brand);
+  border-color: var(--c-brand);
   transform: none;
-  box-shadow: none;
+  box-shadow: 0 10px 26px -22px var(--c-brand-glow);
 }
 
 .btn-shine:active {
   transform: none;
-}
-
-/* 时间轴节点改成小方块 */
-.timeline-dot.is-reached {
-  box-shadow: none;
 }
 
 @media print {

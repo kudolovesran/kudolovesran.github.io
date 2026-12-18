@@ -4,16 +4,17 @@ import type { ButtonHTMLAttributes } from 'react'
 import { cn } from '../../lib/cn'
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap border border-transparent font-mono text-xs tracking-[0.08em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-mono text-xs tracking-[0.08em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
         default:
-          'bg-foreground text-background hover:bg-primary hover:text-primary-foreground',
-        secondary: 'bg-soft text-ink hover:bg-foreground hover:text-background',
+          'border-brand bg-transparent text-brand hover:bg-transparent hover:text-brand hover:shadow-[0_10px_26px_-22px_var(--c-brand-glow)]',
+        secondary:
+          'border-line bg-soft text-ink hover:border-brand hover:text-brand',
         outline:
-          'border-ink bg-transparent text-ink hover:bg-ink hover:text-background',
-        ghost: 'text-ink-3 hover:text-ink',
+          'border-line bg-transparent text-ink hover:border-brand hover:text-brand',
+        ghost: 'text-ink-3 hover:text-brand',
         link: 'text-ink underline decoration-1 underline-offset-4 hover:text-brand',
       },
       size: {

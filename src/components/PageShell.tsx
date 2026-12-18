@@ -23,7 +23,7 @@ export function PageShell({ page, children }: PageShellProps) {
             <PageIcon id={page.id} />
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.18em] text-ink-3 uppercase">
-                <span className="text-ink">{page.no}</span>
+                <span className="text-brand">{page.no}</span>
                 <span className="h-3 w-px bg-ink" />
                 {page.en}
               </p>
@@ -35,7 +35,7 @@ export function PageShell({ page, children }: PageShellProps) {
               </p>
 
               <div className="mt-5 flex items-center gap-2 font-mono text-[9px] tracking-[0.16em] text-ink-3 uppercase">
-                <span className="size-2 border border-ink" aria-hidden />
+                <span className="size-2 border border-brand" aria-hidden />
                 <span className="h-px w-14 bg-ink" aria-hidden />
                 <span>{page.no} / SECTION</span>
                 <span className="h-px flex-1 bg-line" aria-hidden />
@@ -52,7 +52,7 @@ export function PageShell({ page, children }: PageShellProps) {
             {prev ? (
               <Link
                 to={prev.to}
-                className="group flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-ink-2 uppercase transition hover:text-ink"
+                className="group flex min-w-0 items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-ink-2 uppercase transition hover:text-brand"
               >
                 <ArrowLeftIcon className="size-4 shrink-0 transition group-hover:-translate-x-0.5" />
                 <span className="min-w-0">
@@ -69,7 +69,7 @@ export function PageShell({ page, children }: PageShellProps) {
             {next ? (
               <Link
                 to={next.to}
-                className="group flex min-w-0 items-center gap-2 text-right font-mono text-[10px] tracking-[0.1em] text-ink-2 uppercase transition hover:text-ink"
+                className="group flex min-w-0 items-center gap-2 text-right font-mono text-[10px] tracking-[0.1em] text-ink-2 uppercase transition hover:text-brand"
               >
                 <span className="min-w-0">
                   <span className="block font-mono text-[10px] tracking-wider text-ink-3">

@@ -22,7 +22,7 @@ export function PageNav({ activeId }: { activeId?: string }) {
               className={cn(
                 'relative -ml-px flex w-full items-baseline gap-1.5 border-l-2 py-1.5 pl-3 text-left text-sm transition',
                 active
-                  ? 'border-ink font-medium text-ink'
+                  ? 'border-brand font-medium text-brand'
                   : 'border-transparent text-ink-3 hover:border-line-strong hover:text-ink',
               )}
             >

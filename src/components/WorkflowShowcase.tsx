@@ -53,7 +53,7 @@ export function WorkflowShowcase() {
           <li key={step.id} className="min-w-0">
             <Card className="flex h-full flex-col p-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-base font-medium tracking-tight text-ink">
+                <span className="font-mono text-base font-medium tracking-tight text-brand">
                   {step.id}
                 </span>
                 <span className="chip">{step.tool}</span>
@@ -63,7 +63,7 @@ export function WorkflowShowcase() {
               <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-2">{step.desc}</p>
 
               <div className="mt-auto flex items-center gap-1.5 border-t border-line pt-2.5 font-mono text-[10px] text-ink-3">
-                <ArrowRightIcon className="size-3 shrink-0 text-ink" />
+                <ArrowRightIcon className="size-3 shrink-0 text-brand" />
                 {step.output}
               </div>
             </Card>
@@ -78,8 +78,8 @@ export function WorkflowShowcase() {
             查资料 → 写回复 → 记表格 → 追进度，每一步都要人切一次窗口。
           </p>
         </div>
-        <div className="border border-ink bg-surface px-4 py-3">
-          <p className="font-mono text-[10px] tracking-wider text-ink">现在</p>
+        <div className="rounded-xl border border-brand/25 bg-surface px-4 py-3">
+          <p className="font-mono text-[10px] tracking-wider text-brand">现在</p>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-2">
             工具跑完四步，人只做两件事：确认判断、按下发送。
           </p>
@@ -93,7 +93,7 @@ export function WorkflowShowcase() {
         <Link
           to="/work/$slug"
           params={{ slug: 'ai-inquiry-flow' }}
-          className="group inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] text-ink uppercase underline decoration-1 underline-offset-4"
+          className="group inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] text-ink uppercase underline decoration-1 underline-offset-4 transition hover:text-brand"
         >
           查看完整案例
           <ArrowRightIcon className="size-3.5 transition group-hover:translate-x-0.5" />

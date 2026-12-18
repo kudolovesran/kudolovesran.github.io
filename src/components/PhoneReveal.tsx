@@ -18,7 +18,7 @@ export function PhoneReveal({
     return (
       <a
         href={`tel:${phone.replace(/\s+/g, '')}`}
-        className={cn('transition hover:underline hover:underline-offset-4', className)}
+        className={cn('transition hover:text-brand', className)}
       >
         {phone}
       </a>
@@ -31,7 +31,7 @@ export function PhoneReveal({
       onClick={() => setShown(true)}
       aria-label="显示手机号"
       className={cn(
-        'underline decoration-dotted underline-offset-4 transition hover:text-ink',
+        'underline decoration-dotted underline-offset-4 transition hover:text-brand',
         className,
       )}
     >

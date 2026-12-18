@@ -18,7 +18,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <span className="absolute top-3 left-4 font-mono text-[10px] tracking-[0.16em] uppercase">
             {project.year} / {project.role}
           </span>
-          <span className="absolute right-4 bottom-2 text-3xl opacity-80 grayscale transition duration-300 group-hover:opacity-100">
+          <span className="absolute right-4 bottom-2 text-3xl opacity-90 transition duration-300 group-hover:scale-110">
             {project.glyph}
           </span>
           <span
@@ -43,7 +43,7 @@ export function ProjectCard({ project }: { project: Project }) {
             ))}
           </div>
 
-          <span className="mt-auto flex items-center gap-1.5 pt-4 font-mono text-[10px] tracking-[0.1em] text-ink-3 uppercase transition group-hover:text-ink">
+          <span className="mt-auto flex items-center gap-1.5 pt-4 font-mono text-[10px] tracking-[0.1em] text-ink-3 uppercase transition group-hover:text-brand">
             查看详情
             <ArrowRightIcon className="size-3.5 transition group-hover:translate-x-0.5" />
           </span>

@@ -58,7 +58,7 @@ export function SiteNav() {
             className="flex shrink-0 items-center gap-2.5"
             aria-label="返回简历首页"
           >
-            <span className="grid size-7 place-items-center bg-ink text-[13px] font-semibold text-background">
+            <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-brand to-brand-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_-8px_var(--c-brand-glow)]">
               {resume.profile.name.slice(0, 1)}
             </span>
             <span className="flex items-baseline gap-2">
@@ -86,7 +86,7 @@ export function SiteNav() {
                   aria-current={on ? 'page' : undefined}
                   className={cn(
                     'relative px-3 py-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors duration-200',
-                    on ? 'text-ink' : 'text-ink-3 hover:text-ink',
+                    on ? 'text-brand' : 'text-ink-3 hover:text-ink',
                   )}
                 >
                   {page.label}
@@ -97,7 +97,7 @@ export function SiteNav() {
             {marker && (
               <span
                 aria-hidden
-                className="nav-marker pointer-events-none absolute bottom-0 h-[2px] bg-ink"
+                className="nav-marker pointer-events-none absolute bottom-0 h-[2px] bg-brand"
                 style={{ left: marker.left, width: marker.width }}
               />
             )}
@@ -107,7 +107,7 @@ export function SiteNav() {
             <button
               type="button"
               onClick={openPalette}
-              className="group flex items-center gap-2 border border-line bg-transparent py-1.5 pr-2 pl-3 font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase transition hover:border-ink hover:text-ink"
+              className="group flex items-center gap-2 rounded-full border border-line bg-surface/70 py-1.5 pr-2 pl-3 font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase transition hover:border-brand hover:text-brand"
               aria-label="打开搜索面板"
             >
               <SearchIcon className="size-3.5" />
@@ -145,7 +145,7 @@ export function SiteNav() {
                 <SheetTitle className="sr-only">页面导航</SheetTitle>
 
                 <div className="flex items-center gap-2.5 border-b border-line px-5 py-4 pr-16">
-                  <span className="grid size-9 place-items-center bg-ink text-sm font-semibold text-background">
+                  <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-brand to-brand-2 text-sm font-semibold text-white">
                     {resume.profile.name.slice(0, 1)}
                   </span>
                   <div className="min-w-0">
@@ -170,7 +170,7 @@ export function SiteNav() {
                         className={cn(
                           'flex items-center justify-between border-l-2 px-3 py-2.5 text-sm transition-colors duration-200',
                           on
-                            ? 'border-ink text-ink'
+                            ? 'border-brand text-brand'
                             : 'border-transparent text-ink-3 hover:border-line-strong hover:text-ink',
                         )}
                       >

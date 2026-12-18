@@ -20,7 +20,7 @@ export function ThemeMenu() {
         <button
           type="button"
           aria-label={`切换配色，当前为${preset.label}`}
-          className="flex items-center gap-2 border border-line bg-transparent py-1 pr-2 pl-1.5 font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase transition hover:border-ink hover:text-ink data-[state=open]:border-ink data-[state=open]:text-ink"
+          className="flex items-center gap-2 rounded-full border border-line bg-surface/70 py-1 pr-2 pl-1.5 font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase transition hover:border-brand hover:text-brand data-[state=open]:border-brand data-[state=open]:text-brand"
         >
           <span
             className="grid size-5 shrink-0 grid-cols-2 gap-[2px] rounded-[5px] border border-line p-[3px]"

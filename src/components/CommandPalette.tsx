@@ -278,14 +278,14 @@ export function CommandPalette() {
                   onClick={item.run}
                   className={cn(
                     'flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition',
-                    index === cursor ? 'bg-soft text-ink' : 'text-ink-2',
+                    index === cursor ? 'bg-brand-soft text-brand' : 'text-ink-2',
                   )}
                 >
                   <span
                     className={cn(
                       'grid size-6 shrink-0 place-items-center rounded-md border font-mono text-[11px]',
                       index === cursor
-                        ? 'border-ink/40 bg-surface text-ink'
+                        ? 'border-brand/40 bg-surface text-brand'
                         : 'border-line bg-soft text-ink-3',
                     )}
                   >
@@ -313,7 +313,7 @@ export function CommandPalette() {
             <kbd className="kbd">↵</kbd>
             执行
           </span>
-          <span className="ml-auto flex items-center gap-1.5 text-ink">
+          <span className="ml-auto flex items-center gap-1.5 text-brand">
             {flash ? (
               <>
                 <CheckIcon className="size-3" />

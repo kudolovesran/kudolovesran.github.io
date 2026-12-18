@@ -91,7 +91,7 @@ export function PageIcon({ id }: { id: PageId }) {
 
   return (
     <span
-      className="page-icon grid size-12 shrink-0 place-items-center border border-ink bg-canvas text-ink"
+      className="page-icon grid size-12 shrink-0 place-items-center rounded-xl border border-line bg-soft text-brand"
       aria-hidden
     >
       <Icon />
