@@ -46,40 +46,40 @@
 }
 
 :root {
-  --c-bg: #ffffff;
-  --c-surface: #ffffff;
-  --c-soft: #f6f6f7;
-  --c-line: #e5e5e8;
-  --c-line-strong: #d3d3d9;
-  --c-ink: #16161a;
-  --c-ink-2: #45454e;
-  --c-ink-3: #71717b;
-  --c-brand: #f0851f;
-  --c-brand-hover: #d9720b;
-  --c-brand-soft: rgba(240, 133, 31, 0.09);
-  --c-brand-2: #ffb347;
-  --c-brand-3: #dd6b02;
-  --c-brand-glow: rgba(240, 133, 31, 0.55);
-  --c-on-brand: #ffffff;
+  --c-bg: #08080b;
+  --c-surface: #0d0d12;
+  --c-soft: #121218;
+  --c-line: #24242c;
+  --c-line-strong: #34343f;
+  --c-ink: #f4f4f5;
+  --c-ink-2: #a8a8b3;
+  --c-ink-3: #6e6e7a;
+  --c-brand: #ff6b2c;
+  --c-brand-hover: #ff8a5c;
+  --c-brand-soft: rgba(255, 107, 44, 0.12);
+  --c-brand-2: #ff9a62;
+  --c-brand-3: #c2410c;
+  --c-brand-glow: rgba(255, 107, 44, 0.45);
+  --c-on-brand: #0b0b10;
   --nav-h: 64px;
 }
 
 .dark {
-  --c-bg: #1b1b1f;
-  --c-surface: #222227;
-  --c-soft: #202025;
-  --c-line: #2f2f37;
-  --c-line-strong: #41414b;
-  --c-ink: #ededee;
-  --c-ink-2: #b9b9c1;
-  --c-ink-3: #87878f;
-  --c-brand: #ffa33f;
-  --c-brand-hover: #ffb968;
-  --c-brand-soft: rgba(255, 163, 63, 0.12);
-  --c-brand-2: #ffc978;
-  --c-brand-3: #e07f0f;
-  --c-brand-glow: rgba(255, 163, 63, 0.5);
-  --c-on-brand: #ffffff;
+  --c-bg: #08080b;
+  --c-surface: #0d0d12;
+  --c-soft: #121218;
+  --c-line: #24242c;
+  --c-line-strong: #34343f;
+  --c-ink: #f4f4f5;
+  --c-ink-2: #a8a8b3;
+  --c-ink-3: #6e6e7a;
+  --c-brand: #ff6b2c;
+  --c-brand-hover: #ff8a5c;
+  --c-brand-soft: rgba(255, 107, 44, 0.12);
+  --c-brand-2: #ff9a62;
+  --c-brand-3: #c2410c;
+  --c-brand-glow: rgba(255, 107, 44, 0.45);
+  --c-on-brand: #0b0b10;
 }
 
 /* ---------- 配色主题：只换强调色，明暗由 .dark 控制 ---------- */

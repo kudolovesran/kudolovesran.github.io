@@ -81,7 +81,7 @@ export const resume: Resume = {
   profile: {
     name: '祁婧',
     latin: 'Qi Jing',
-    role: 'AI 工作流维护',
+    role: '工作流维护',
     tagline: '把重复的环节，做成可复用的流程。',
     location: '福建 · 厦门',
     email: '920201535@qq.com',

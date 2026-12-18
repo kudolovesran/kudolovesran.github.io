@@ -3,7 +3,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { resumeQueryOptions } from '../api/resume'
 import { onOpenPalette } from '../lib/palette'
-import { useTheme, useAccent, ACCENTS } from '../lib/theme'
+import { useAccent, ACCENTS } from '../lib/theme'
 import { PAGES } from '../lib/pages'
 import { cn } from '../lib/cn'
 import { CheckIcon, SearchIcon } from './Icons'
@@ -25,7 +25,6 @@ export function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
   const { data } = useQuery(resumeQueryOptions)
-  const { resolved, toggleTheme } = useTheme()
   const { accent, setAccent } = useAccent()
 
   const isMac =
@@ -121,18 +120,6 @@ export function CommandPalette() {
       })
     }
 
-    list.push({
-      id: 'action-theme',
-      group: '外观',
-      label: resolved === 'dark' ? '切换到浅色主题' : '切换到深色主题',
-      hint: '明暗',
-      glyph: '◐',
-      run: () => {
-        toggleTheme()
-        close()
-      },
-    })
-
     for (const item of ACCENTS) {
       list.push({
         id: `accent-${item.id}`,
@@ -193,7 +180,7 @@ export function CommandPalette() {
     }
 
     return list
-  }, [data, navigate, resolved, accent, close, setAccent, toggleTheme])
+  }, [data, navigate, accent, close, setAccent])
 
   const filtered = useMemo(() => {
     const keyword = query.trim().toLowerCase()

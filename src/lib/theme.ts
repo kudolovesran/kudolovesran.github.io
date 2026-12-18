@@ -66,11 +66,10 @@ export function resolveTheme(value: Theme): 'light' | 'dark' {
 
 function applyTheme() {
   if (typeof document === 'undefined') return
-  const resolved = resolveTheme(theme)
   const root = document.documentElement
-  root.classList.toggle('dark', resolved === 'dark')
+  root.classList.add('dark')
   root.dataset.accent = accent
-  root.style.colorScheme = resolved
+  root.style.colorScheme = 'dark'
 }
 
 function notify() {

@@ -39,30 +39,20 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 function RootLayout() {
   useEffect(() => initTheme(), [])
-  const pathname = useRouterState({ select: (state) => state.location.pathname })
-  const isLanding = pathname === '/'
 
   return (
-    <>
+    <div className="relative flex min-h-dvh flex-col">
       <HeadContent />
       <ScrollToTop />
-      {isLanding ? (
+      <SiteNav />
+      <main className="flex-1 pt-16">
         <PageFade>
           <Outlet />
         </PageFade>
-      ) : (
-        <div className="relative flex min-h-dvh flex-col">
-          <SiteNav />
-          <main className="flex-1 pt-16">
-            <PageFade>
-              <Outlet />
-            </PageFade>
-          </main>
-          <SiteFooter />
-          <CommandPalette />
-        </div>
-      )}
-    </>
+      </main>
+      <SiteFooter />
+      <CommandPalette />
+    </div>
   )
 }
 
@@ -94,14 +84,10 @@ function ScrollToTop() {
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-[1152px] flex-col gap-2 px-5 py-8 text-xs text-ink-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>
-          © 2026 祁婧 · 在线简历，支持打印或导出 A4 PDF
-        </p>
-        <p className="no-print font-mono text-[10px] tracking-wide">
-          ⌘K 探索 · Ctrl/⌘ + P 导出 PDF
-        </p>
+    <footer className="border-t border-white/10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 font-mono text-[9px] tracking-[0.14em] text-white/35 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p>© 2026 祁婧 · 工作流维护</p>
+        <p className="no-print">Built with React · Motion · shadcn/ui</p>
       </div>
     </footer>
   )

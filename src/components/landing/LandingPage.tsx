@@ -1,11 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from 'motion/react'
-import { useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { landing } from '../../data/landing'
 import { ArrowRightIcon, MailIcon, MapPinIcon, PhoneIcon } from '../Icons'
@@ -19,25 +13,6 @@ const PRIMARY_BUTTON =
 const GHOST_BUTTON =
   'h-11 rounded-full border-white/20 bg-transparent px-6 font-sans text-sm font-medium tracking-normal text-white hover:border-white/60 hover:bg-white/5 hover:text-white'
 const DARK_CARD = 'rounded-2xl border-white/10 bg-white/[0.04]'
-
-const NAV = [
-  { to: '/about', label: '关于' },
-  { to: '/experience', label: '经历' },
-  { to: '/skills', label: '能力' },
-  { to: '/education', label: '教育' },
-  { to: '/contact', label: '联系' },
-] as const
-
-function scrollTo(id: string) {
-  const element = document.getElementById(id)
-  if (!element) return
-  element.scrollIntoView({
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 'auto'
-      : 'smooth',
-    block: 'start',
-  })
-}
 
 function Reveal({
   children,
@@ -200,95 +175,10 @@ function Marquee() {
 }
 
 export function LandingPage() {
-  const { scrollYProgress } = useScroll()
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 24,
-    restDelta: 0.001,
-  })
   const reduce = useReducedMotion()
-  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <div id="top" className="landing">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#08080b]/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-10 px-5 sm:px-6">
-          <button
-            type="button"
-            onClick={() => scrollTo('top')}
-            className="flex items-center gap-3 text-left"
-          >
-            <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-[#ff6b2c] to-[#a78bfa] text-sm font-semibold text-black">
-              祁
-            </span>
-            <span className="font-mono text-[11px] tracking-[0.2em] text-white/60 uppercase">
-              Qi Jing / 2026
-            </span>
-          </button>
-
-          <nav className="hidden items-center gap-7 md:flex">
-            {NAV.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="group relative font-mono text-[12px] tracking-[0.14em] text-white/50 uppercase transition hover:text-white"
-              >
-                {item.label}
-                <span className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-white/60 transition-transform duration-300 group-hover:scale-x-100" />
-              </Link>
-            ))}
-          </nav>
-
-          <div className="ml-auto flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMenuOpen((value) => !value)}
-              aria-label={menuOpen ? '关闭菜单' : '打开菜单'}
-              aria-expanded={menuOpen}
-              className="grid size-9 place-items-center rounded-full border border-white/20 text-white/70 transition hover:border-white/50 hover:text-white md:hidden"
-            >
-              <span className="flex flex-col gap-1">
-                <span className="h-px w-4 bg-current" />
-                <span className="h-px w-4 bg-current" />
-              </span>
-            </button>
-            <Button asChild className={GHOST_BUTTON + ' hidden h-9 px-4 sm:flex'}>
-              <Link to="/print" search={{ auto: true }}>
-                下载 PDF
-              </Link>
-            </Button>
-            <Button asChild className={PRIMARY_BUTTON + ' h-9 px-4'}>
-              <a href={`mailto:${landing.email}`}>联系我</a>
-            </Button>
-          </div>
-        </div>
-
-        {menuOpen && (
-          <div className="border-t border-white/10 bg-[#08080b] md:hidden">
-            <nav className="mx-auto grid max-w-6xl gap-1 px-5 py-3">
-              {NAV.map((item, index) => (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-white/60 transition hover:bg-white/5 hover:text-white"
-                >
-                  {item.label}
-                  <span className="font-mono text-[9px] text-white/25">
-                    0{index + 1}
-                  </span>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        )}
-
-        <motion.div
-          className="h-px origin-left bg-gradient-to-r from-[#ff6b2c] via-[#a78bfa] to-[#22d3ee]"
-          style={{ scaleX: progress }}
-        />
-      </header>
-
       <main>
         <section className="landing-hero relative overflow-hidden pt-32 pb-16 sm:pt-36 lg:pt-44">
           <div aria-hidden className="landing-grid absolute inset-0" />
@@ -668,20 +558,6 @@ export function LandingPage() {
           </Reveal>
         </section>
       </main>
-
-      <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 font-mono text-[9px] tracking-[0.16em] text-white/35 uppercase sm:px-6">
-          <span>© 2026 {landing.name} / {landing.role}</span>
-          <span>Built with React · Motion · shadcn/ui</span>
-          <button
-            type="button"
-            onClick={() => scrollTo('top')}
-            className="transition hover:text-white"
-          >
-            Back to top ↑
-          </button>
-        </div>
-      </footer>
     </div>
   )
 }
