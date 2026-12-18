@@ -1,4 +1,4 @@
-import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+﻿import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { resumeQueryOptions } from '../api/resume'
 import { ArrowLeftIcon, ArrowRightIcon } from '../components/Icons'
 import { Button } from '../components/ui/button'
@@ -38,7 +38,7 @@ function ProjectPage() {
     <article className="mx-auto max-w-[840px] px-5 pt-10 pb-20 sm:px-6">
       <Link
         to="/work"
-        className="inline-flex items-center gap-1.5 text-sm text-ink-3 transition hover:text-brand"
+        className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase transition hover:text-ink"
       >
         <ArrowLeftIcon className="size-3.5" />
         返回成果
@@ -47,13 +47,13 @@ function ProjectPage() {
       <header className="mt-8">
         <p className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-ink-3 uppercase">
           <span>{project.year}</span>
-          <span className="h-3 w-px bg-line-strong" />
+          <span className="h-3 w-px bg-ink" />
           <span>{project.role}</span>
         </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h1 className="mt-3 text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.98] font-semibold tracking-[-0.04em]">
           {project.name}
         </h1>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-2">
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-2">
           {project.tagline}
         </p>
         <div className="mt-4 flex flex-wrap gap-1.5">
@@ -66,25 +66,28 @@ function ProjectPage() {
       </header>
 
       <div
-        className={`work-tone work-tone-${project.tone} relative mt-8 h-40 overflow-hidden rounded-2xl sm:h-52`}
+        className={`work-tone work-tone-${project.tone} relative mt-8 h-40 overflow-hidden border border-ink sm:h-52`}
       >
-        <div className="dotgrid opacity-20" aria-hidden />
-        <span
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/15 to-transparent"
-        />
-        <span className="absolute top-4 left-5 font-mono text-[10px] tracking-[0.16em] text-white/85 uppercase">
-          selected work
+        <span className="absolute top-4 left-5 font-mono text-[10px] tracking-[0.16em] uppercase">
+          selected work / {project.year}
         </span>
-        <span className="absolute right-6 bottom-3 text-6xl drop-shadow-sm">
+        <span className="absolute right-6 bottom-3 text-6xl opacity-80 grayscale">
           {project.glyph}
         </span>
+        <span
+          aria-hidden
+          className="absolute top-4 right-4 size-2 border border-white/60"
+        />
+        <span
+          aria-hidden
+          className="absolute bottom-4 left-4 size-2 border border-white/60"
+        />
       </div>
 
       <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {project.metrics.map((metric) => (
           <Card key={metric.label} className="px-4 py-3">
-            <dd className="font-mono text-xl font-semibold text-brand">
+            <dd className="font-mono text-xl font-semibold text-ink">
               {metric.value}
             </dd>
             <dt className="mt-1 font-mono text-[10px] tracking-wider text-ink-3">
@@ -96,8 +99,8 @@ function ProjectPage() {
 
       <div className="mt-10 space-y-8">
         <section>
-          <h2 className="flex items-center gap-2.5 text-sm font-semibold tracking-[0.12em] text-ink-3 uppercase">
-            <span className="h-px w-5 bg-brand" aria-hidden />
+          <h2 className="flex items-center gap-2.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-ink-3 uppercase">
+            <span className="h-px w-5 bg-ink" aria-hidden />
             背景
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-2">
@@ -106,8 +109,8 @@ function ProjectPage() {
         </section>
 
         <section>
-          <h2 className="flex items-center gap-2.5 text-sm font-semibold tracking-[0.12em] text-ink-3 uppercase">
-            <span className="h-px w-5 bg-brand" aria-hidden />
+          <h2 className="flex items-center gap-2.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-ink-3 uppercase">
+            <span className="h-px w-5 bg-ink" aria-hidden />
             我做了什么
           </h2>
           <ul className="mt-3 space-y-2">
@@ -127,15 +130,15 @@ function ProjectPage() {
         </section>
 
         <section>
-          <h2 className="flex items-center gap-2.5 text-sm font-semibold tracking-[0.12em] text-ink-3 uppercase">
-            <span className="h-px w-5 bg-brand" aria-hidden />
+          <h2 className="flex items-center gap-2.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-ink-3 uppercase">
+            <span className="h-px w-5 bg-ink" aria-hidden />
             结果
           </h2>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {project.highlights.map((highlight) => (
               <span
                 key={highlight}
-                className="inline-flex items-center rounded-full border border-brand/30 bg-brand-soft px-3 py-1 font-mono text-[11px] text-brand"
+                className="inline-flex items-center border border-ink/30 bg-canvas px-3 py-1 font-mono text-[11px] text-ink"
               >
                 {highlight}
               </span>
@@ -158,7 +161,10 @@ function ProjectPage() {
       </div>
 
       <nav className="mt-14 flex items-center justify-between gap-6 border-t border-line pt-6">
-        <Link to="/work" className="text-sm text-ink-3 transition hover:text-brand">
+        <Link
+          to="/work"
+          className="font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase transition hover:text-ink"
+        >
           ← 全部成果
         </Link>
         <Link
@@ -166,11 +172,11 @@ function ProjectPage() {
           params={{ slug: next.slug }}
           className="group flex items-center gap-3 text-right"
         >
-          <span className="text-[11px] text-ink-3">下一个成果</span>
-          <span className="text-sm font-medium text-ink group-hover:text-brand">
-            {next.name}
+          <span className="font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase">
+            下一个成果
           </span>
-          <ArrowRightIcon className="size-4 text-ink-3 transition group-hover:translate-x-0.5 group-hover:text-brand" />
+          <span className="text-sm font-medium text-ink">{next.name}</span>
+          <ArrowRightIcon className="size-4 text-ink-3 transition group-hover:translate-x-0.5 group-hover:text-ink" />
         </Link>
       </nav>
     </article>
@@ -181,7 +187,7 @@ function ProjectNotFound() {
   return (
     <div className="mx-auto grid min-h-[60vh] max-w-[840px] place-items-center px-6">
       <div className="text-center">
-        <p className="font-mono text-[11px] tracking-[0.2em] text-brand">404</p>
+        <p className="font-mono text-[11px] tracking-[0.2em] text-ink">404</p>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight">
           这个成果还没写
         </h1>

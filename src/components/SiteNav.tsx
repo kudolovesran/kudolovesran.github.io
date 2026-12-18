@@ -40,10 +40,7 @@ export function SiteNav() {
     }
 
     const sync = () => {
-      setMarker({
-        left: link.offsetLeft + 12,
-        width: Math.max(link.offsetWidth - 24, 8),
-      })
+      setMarker({ left: link.offsetLeft, width: link.offsetWidth })
     }
 
     sync()
@@ -61,14 +58,14 @@ export function SiteNav() {
             className="flex shrink-0 items-center gap-2.5"
             aria-label="返回简历首页"
           >
-            <span className="grid size-7 place-items-center rounded-lg bg-gradient-to-br from-brand to-brand-2 text-[13px] font-semibold text-white shadow-[0_6px_16px_-8px_var(--c-brand-glow)]">
+            <span className="grid size-7 place-items-center bg-ink text-[13px] font-semibold text-background">
               {resume.profile.name.slice(0, 1)}
             </span>
             <span className="flex items-baseline gap-2">
               <span className="text-[15px] font-semibold tracking-tight">
                 {resume.profile.name}
               </span>
-              <span className="hidden font-mono text-[11px] text-ink-3 sm:inline">
+              <span className="hidden font-mono text-[10px] tracking-[0.14em] text-ink-3 uppercase sm:inline">
                 {resume.profile.role}
               </span>
             </span>
@@ -88,15 +85,11 @@ export function SiteNav() {
                   data-nav-id={page.id}
                   aria-current={on ? 'page' : undefined}
                   className={cn(
-                    'group relative rounded-lg px-3 py-1.5 text-sm transition-colors duration-200',
-                    on ? 'text-brand' : 'text-ink-2 hover:text-ink',
+                    'relative px-3 py-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors duration-200',
+                    on ? 'text-ink' : 'text-ink-3 hover:text-ink',
                   )}
                 >
-                  <span className="relative z-10">{page.label}</span>
-                  <span
-                    aria-hidden
-                    className="absolute inset-0 rounded-lg bg-brand-soft opacity-0 transition-opacity duration-200 group-hover:opacity-70"
-                  />
+                  {page.label}
                 </Link>
               )
             })}
@@ -104,7 +97,7 @@ export function SiteNav() {
             {marker && (
               <span
                 aria-hidden
-                className="nav-marker pointer-events-none absolute bottom-0 h-0.5 rounded-full bg-brand"
+                className="nav-marker pointer-events-none absolute bottom-0 h-[2px] bg-ink"
                 style={{ left: marker.left, width: marker.width }}
               />
             )}
@@ -114,7 +107,7 @@ export function SiteNav() {
             <button
               type="button"
               onClick={openPalette}
-              className="group flex items-center gap-2 rounded-full border border-line bg-surface/70 py-1.5 pr-2 pl-3 text-xs text-ink-3 transition hover:border-brand/50 hover:text-ink"
+              className="group flex items-center gap-2 border border-line bg-transparent py-1.5 pr-2 pl-3 font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase transition hover:border-ink hover:text-ink"
               aria-label="打开搜索面板"
             >
               <SearchIcon className="size-3.5" />
@@ -152,14 +145,14 @@ export function SiteNav() {
                 <SheetTitle className="sr-only">页面导航</SheetTitle>
 
                 <div className="flex items-center gap-2.5 border-b border-line px-5 py-4 pr-16">
-                  <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-brand to-brand-2 text-sm font-semibold text-white">
+                  <span className="grid size-9 place-items-center bg-ink text-sm font-semibold text-background">
                     {resume.profile.name.slice(0, 1)}
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold">
                       {resume.profile.name}
                     </p>
-                    <p className="truncate font-mono text-[10px] text-ink-3">
+                    <p className="truncate font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase">
                       {resume.profile.role}
                     </p>
                   </div>
@@ -175,10 +168,10 @@ export function SiteNav() {
                         aria-current={on ? 'page' : undefined}
                         onClick={() => setMenuOpen(false)}
                         className={cn(
-                          'flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors duration-200',
+                          'flex items-center justify-between border-l-2 px-3 py-2.5 text-sm transition-colors duration-200',
                           on
-                            ? 'bg-brand-soft text-brand'
-                            : 'text-ink-2 hover:bg-soft hover:text-ink',
+                            ? 'border-ink text-ink'
+                            : 'border-transparent text-ink-3 hover:border-line-strong hover:text-ink',
                         )}
                       >
                         <span className="flex items-center gap-2.5">

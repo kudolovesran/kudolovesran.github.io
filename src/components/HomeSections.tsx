@@ -130,7 +130,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                   key={highlight}
                   className="flex gap-2.5 text-[13.5px] leading-relaxed text-ink-2"
                 >
-                  <span className="mt-2.5 h-px w-3 shrink-0 bg-brand/70" aria-hidden />
+                  <span className="mt-2.5 h-px w-3 shrink-0 bg-ink/40" aria-hidden />
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -170,7 +170,7 @@ export function SkillsGrid({ groups }: { groups: SkillGroup[] }) {
         >
           <div className="relative z-10 flex items-baseline justify-between gap-3">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
-              <span className="size-1.5 rounded-full bg-brand/60 transition-transform duration-300 group-hover/skill:scale-150" />
+              <span className="size-1.5 rounded-full bg-ink/60 transition-transform duration-300 group-hover/skill:scale-150" />
               {group.title}
             </h3>
             <span className="font-mono text-[10px] tracking-[0.14em] text-ink-3 uppercase">
@@ -293,7 +293,7 @@ export function ContactBody({ profile }: { profile: Profile }) {
           </ShineButton>
           <Button type="button" variant="outline" onClick={copyEmail}>
             {copied ? (
-              <CheckIcon className="size-4 text-brand" />
+              <CheckIcon className="size-4 text-ink" />
             ) : (
               <CopyIcon className="size-4" />
             )}

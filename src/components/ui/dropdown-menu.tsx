@@ -61,7 +61,7 @@ const DropdownMenuRadioItem = forwardRef<
   <DropdownMenuPrimitive.RadioItem
     ref={ref}
     className={cn(
-      'flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ink-2 outline-none transition-colors select-none data-[highlighted]:bg-soft data-[highlighted]:text-ink data-[state=checked]:bg-brand-soft data-[state=checked]:text-brand',
+      'flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ink-2 outline-none transition-colors select-none data-[highlighted]:bg-soft data-[highlighted]:text-ink data-[state=checked]:bg-soft data-[state=checked]:text-ink',
       className,
     )}
     {...props}

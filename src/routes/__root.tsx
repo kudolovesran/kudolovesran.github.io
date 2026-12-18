@@ -9,7 +9,6 @@ import { useEffect } from 'react'
 import { resumeQueryOptions } from '../api/resume'
 import { CommandPalette } from '../components/CommandPalette'
 import { SiteNav } from '../components/SiteNav'
-import { ClickSpark } from '../components/bits/click-spark'
 import { Button } from '../components/ui/button'
 import { initTheme } from '../lib/theme'
 import type { RouterContext } from '../router'
@@ -40,7 +39,7 @@ function RootLayout() {
   useEffect(() => initTheme(), [])
 
   return (
-    <div className="flex min-h-dvh flex-col bg-canvas">
+    <div className="relative flex min-h-dvh flex-col">
       <HeadContent />
       <ScrollToTop />
       <SiteNav />
@@ -49,7 +48,6 @@ function RootLayout() {
       </main>
       <SiteFooter />
       <CommandPalette />
-      <ClickSpark />
     </div>
   )
 }
@@ -83,7 +81,7 @@ function NotFound() {
   return (
     <div className="mx-auto grid min-h-[70vh] max-w-[1152px] place-items-center px-6">
       <div className="text-center">
-        <p className="font-mono text-[11px] tracking-[0.2em] text-brand">404</p>
+        <p className="font-mono text-[11px] tracking-[0.2em] text-ink">404</p>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight">这一页不存在</h1>
         <p className="mt-2 text-sm text-ink-2">
           可能是链接写错了，或者这块内容还没写。

@@ -10,29 +10,25 @@ export function ProjectCard({ project }: { project: Project }) {
       <Link
         to="/work/$slug"
         params={{ slug: project.slug }}
-        onPointerMove={(event) => {
-          const rect = event.currentTarget.getBoundingClientRect()
-          event.currentTarget.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
-          event.currentTarget.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
-        }}
-        className="spotlight-card relative flex flex-col"
+        className="relative flex flex-col"
       >
-        <span aria-hidden className="spotlight-glow" />
-
         <div
           className={`work-tone work-tone-${project.tone} relative h-24 overflow-hidden`}
         >
-          <div className="dotgrid opacity-20" aria-hidden />
-          <span
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/15 to-transparent"
-          />
-          <span className="absolute top-3 left-4 font-mono text-[10px] tracking-[0.16em] text-white/85 uppercase">
-            {project.year} · {project.role}
+          <span className="absolute top-3 left-4 font-mono text-[10px] tracking-[0.16em] uppercase">
+            {project.year} / {project.role}
           </span>
-          <span className="absolute right-4 bottom-2 text-3xl opacity-90 transition duration-300 group-hover:scale-110">
+          <span className="absolute right-4 bottom-2 text-3xl opacity-80 grayscale transition duration-300 group-hover:opacity-100">
             {project.glyph}
           </span>
+          <span
+            aria-hidden
+            className="absolute top-3 right-3 size-2 border border-white/60"
+          />
+          <span
+            aria-hidden
+            className="absolute bottom-3 left-3 size-2 border border-white/60"
+          />
         </div>
 
         <div className="relative flex flex-1 flex-col p-5">
@@ -47,7 +43,7 @@ export function ProjectCard({ project }: { project: Project }) {
             ))}
           </div>
 
-          <span className="mt-auto flex items-center gap-1.5 pt-4 text-[13px] text-ink-3 transition group-hover:text-brand">
+          <span className="mt-auto flex items-center gap-1.5 pt-4 font-mono text-[10px] tracking-[0.1em] text-ink-3 uppercase transition group-hover:text-ink">
             查看详情
             <ArrowRightIcon className="size-3.5 transition group-hover:translate-x-0.5" />
           </span>

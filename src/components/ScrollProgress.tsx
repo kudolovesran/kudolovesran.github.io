@@ -31,7 +31,7 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden
-      className="no-print pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand"
+      className="no-print pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-ink"
       style={{ transform: `scaleX(${progress})` }}
     />
   )

@@ -7,8 +7,8 @@ import { ArrowUpIcon } from './Icons'
 export function PageNav({ activeId }: { activeId?: string }) {
   return (
     <div className="no-print sticky top-[calc(var(--nav-h)+28px)]">
-      <p className="font-mono text-[10px] tracking-[0.18em] text-ink-3 uppercase">
-        Pages
+      <p className="font-mono text-[10px] tracking-[0.2em] text-ink-3 uppercase">
+        Index
       </p>
 
       <nav aria-label="页面导航" className="mt-3 border-l border-line">
@@ -22,12 +22,14 @@ export function PageNav({ activeId }: { activeId?: string }) {
               className={cn(
                 'relative -ml-px flex w-full items-baseline gap-1.5 border-l-2 py-1.5 pl-3 text-left text-sm transition',
                 active
-                  ? 'border-brand font-medium text-brand'
+                  ? 'border-ink font-medium text-ink'
                   : 'border-transparent text-ink-3 hover:border-line-strong hover:text-ink',
               )}
             >
               {page.label}
-              <span className="font-mono text-[10px] opacity-50">{page.en}</span>
+              <span className="font-mono text-[10px] tracking-[0.1em] uppercase opacity-50">
+                {page.en}
+              </span>
             </Link>
           )
         })}
