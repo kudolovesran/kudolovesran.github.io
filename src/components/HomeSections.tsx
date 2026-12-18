@@ -12,13 +12,6 @@ import { Button } from './ui/button'
 import { Card } from './ui/card'
 import { ShineButton } from './ui/shine-button'
 
-const EXPERIENCE_GRADIENTS: [string, string][] = [
-  ['#dc2626', '#ea580c'],
-  ['#9333ea', '#c026d3'],
-  ['#2563eb', '#4f46e5'],
-  ['#0d9488', '#0891b2'],
-]
-
 export function AboutBody({ profile }: { profile: Profile }) {
   return (
     <div className="grid gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
@@ -107,7 +100,6 @@ export function ExperienceList({ items }: { items: Experience[] }) {
       />
 
       {items.map((item, index) => {
-        const [from, to] = EXPERIENCE_GRADIENTS[index % EXPERIENCE_GRADIENTS.length]!
         const on = index <= reached
 
         return (
@@ -115,7 +107,6 @@ export function ExperienceList({ items }: { items: Experience[] }) {
             <span
               aria-hidden
               className="experience-glow absolute top-1.5 left-1.5 size-12 -translate-x-3 -translate-y-3 rounded-full opacity-60 blur-lg"
-              style={{ background: from }}
             />
 
             <span
@@ -124,12 +115,8 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                 'experience-node absolute top-0 left-0 z-10 grid size-9 place-items-center rounded-full border bg-canvas shadow-sm transition-opacity duration-500',
                 on ? 'opacity-100' : 'opacity-40',
               )}
-              style={{ borderColor: `${from}55` }}
             >
-              <span
-                className="grid size-5 place-items-center rounded-[6px] text-[10px] font-semibold text-white"
-                style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
-              >
+              <span className="experience-node-inner grid size-5 place-items-center rounded-[6px] text-[10px] font-semibold text-white">
                 {item.monogram}
               </span>
             </span>
@@ -138,10 +125,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
               经历 {String(index + 1).padStart(2, '0')}
             </p>
 
-            <h3
-              className="experience-title mt-1 bg-clip-text text-[clamp(1.6rem,4vw,2.4rem)] leading-tight font-semibold tracking-[-0.03em] text-transparent"
-              style={{ backgroundImage: `linear-gradient(90deg, ${from}, ${to})` }}
-            >
+            <h3 className="experience-title mt-1 bg-clip-text text-[clamp(1.3rem,2.2vw,1.7rem)] leading-tight font-semibold tracking-[-0.02em] text-transparent">
               {item.company}
             </h3>
 
@@ -159,8 +143,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                   className="flex gap-3 py-2.5 text-[13.5px] leading-relaxed text-ink-2"
                 >
                   <span
-                    className="mt-2 h-px w-3 shrink-0"
-                    style={{ backgroundImage: `linear-gradient(90deg, ${from}, ${to})` }}
+                    className="experience-dash mt-2 h-px w-3 shrink-0"
                     aria-hidden
                   />
                   <span>{highlight}</span>

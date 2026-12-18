@@ -65,7 +65,7 @@ export function SiteNav() {
               <span className="text-[15px] font-semibold tracking-tight">
                 {resume.profile.name}
               </span>
-              <span className="hidden font-mono text-[10px] tracking-[0.14em] text-ink-3 uppercase sm:inline">
+              <span className="hidden font-mono text-[11px] tracking-[0.12em] text-ink-3 uppercase sm:inline">
                 {resume.profile.role}
               </span>
             </span>
@@ -85,7 +85,7 @@ export function SiteNav() {
                   data-nav-id={page.id}
                   aria-current={on ? 'page' : undefined}
                   className={cn(
-                    'relative px-3 py-2 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors duration-200',
+                    'relative px-3.5 py-2.5 font-mono text-[12.5px] tracking-[0.08em] uppercase transition-colors duration-200',
                     on ? 'text-brand' : 'text-ink-3 hover:text-ink',
                   )}
                 >
@@ -107,7 +107,7 @@ export function SiteNav() {
             <button
               type="button"
               onClick={openPalette}
-              className="group flex items-center gap-2 rounded-full border border-line bg-surface/70 py-1.5 pr-2 pl-3 font-mono text-[10px] tracking-[0.12em] text-ink-3 uppercase transition hover:border-brand hover:text-brand"
+              className="group flex items-center gap-2 rounded-full border border-line bg-surface/70 py-1.5 pr-2 pl-3 font-mono text-[11px] tracking-[0.08em] text-ink-3 uppercase transition hover:border-brand hover:text-brand"
               aria-label="打开搜索面板"
             >
               <SearchIcon className="size-3.5" />
