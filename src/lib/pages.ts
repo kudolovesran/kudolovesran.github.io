@@ -22,7 +22,7 @@ export const PAGES: PageMeta[] = [
     label: '关于',
     en: 'About',
     no: '01',
-    blurb: '商务英语背景，一年半外贸与差旅一线经验，正在转向 AI 工作流维护。',
+    blurb: '商务英语背景，一年半外贸与差旅一线经验，关注流程梳理与客户跟进。',
   },
   {
     id: 'experience',
@@ -38,7 +38,7 @@ export const PAGES: PageMeta[] = [
     label: '成果',
     en: 'Work',
     no: '03',
-    blurb: '三个做过的成果：报价模板、询盘话术，以及一条 AI 处理流程。',
+    blurb: '三个做过的成果：报价模板、询盘话术与订单跟进台账。',
   },
   {
     id: 'skills',
@@ -46,7 +46,7 @@ export const PAGES: PageMeta[] = [
     label: '专长',
     en: 'Skills',
     no: '04',
-    blurb: 'AI 与自动化、办公工具、语言能力，按上手程度排列。',
+    blurb: '语言能力、办公工具与工作方式，按上手程度排列。',
   },
   {
     id: 'education',
