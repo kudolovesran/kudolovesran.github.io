@@ -557,6 +557,80 @@
   background: var(--c-brand);
 }
 
+/* 经历卡片：渐变封面 + 悬停位移 */
+
+.exp-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.exp-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--c-brand) 32%, var(--c-line));
+  box-shadow: 0 34px 70px -52px rgba(0, 0, 0, 0.95);
+}
+
+.exp-cover {
+  background-size: 170% 170%;
+  background-position: 0% 50%;
+  transition: background-position 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  isolation: isolate;
+}
+
+.exp-card:hover .exp-cover {
+  background-position: 100% 50%;
+}
+
+.exp-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    120% 90% at 12% 0%,
+    rgba(255, 255, 255, 0.34),
+    transparent 58%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.exp-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.38),
+    rgba(0, 0, 0, 0) 62%
+  );
+  pointer-events: none;
+}
+
+.exp-cover-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(
+    ellipse 85% 85% at 72% 12%,
+    #000 8%,
+    transparent 76%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.exp-cover-index {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.exp-cover-role {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+}
+
 /* ---------- 成果卡片配色：全部取自当前主题 ---------- */
 
 .work-tone-0 {
@@ -1359,6 +1433,15 @@ html:has(.landing) {
 
   .edu-card::after {
     transition: none;
+  }
+
+  .exp-card,
+  .exp-cover {
+    transition: none;
+  }
+
+  .exp-card:hover {
+    transform: none;
   }
 
   .page-icon svg {
