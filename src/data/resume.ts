@@ -12,6 +12,10 @@ export type Profile = {
   websiteLabel: string
   status: string
   since: string
+  /** 首屏头像/3D 渲染图，例如 '/hero.jpg'；留空则显示字母占位 */
+  heroImage: string
+  /** 图片填充方式：照片用 cover，透明底 3D 渲染用 contain */
+  heroImageFit: 'cover' | 'contain'
   summary: string[]
   facts: { label: string; value: string }[]
 }
@@ -85,6 +89,9 @@ export const resume: Resume = {
     websiteLabel: '',
     status: '就职机会开放',
     since: '2024',
+    // 把图片放进 public/ 目录，例如 public/hero.jpg，然后填 '/hero.jpg'
+    heroImage: '',
+    heroImageFit: 'cover',
     summary: [
       '商务英语本科，英语专四 81 分、CET-6 586 分，能无障碍处理英文邮件与跨文化沟通，也掌握入门级日语、韩语和粤语。',
       '一年半差旅与外贸一线经验，走完了从询盘、报价、跟单到售后的完整链路。习惯把重复动作整理成模板和 SOP，让下一个人不用从头问一遍。',

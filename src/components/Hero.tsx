@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { useState } from 'react'
 import type { Profile } from '../data/resume'
 import {
   ArrowRightIcon,
@@ -18,6 +19,15 @@ type HeroProps = {
 const FOCUS = ['AI 工作流维护', '流程自动化', '客户体验']
 
 export function Hero({ profile }: HeroProps) {
+  const [imageOk, setImageOk] = useState(true)
+  const rawImage = profile.heroImage.trim()
+  const imageSrc = rawImage
+    ? /^(https?:)?\/\//.test(rawImage) || rawImage.startsWith('data:')
+      ? rawImage
+      : `${import.meta.env.BASE_URL}${rawImage.replace(/^\/+/, '')}`
+    : ''
+  const showImage = Boolean(imageSrc) && imageOk
+
   return (
     <section className="relative overflow-hidden border-b border-line">
       <span aria-hidden className="hero-corner hero-corner-tl" />
@@ -167,17 +177,41 @@ export function Hero({ profile }: HeroProps) {
             </div>
 
             <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-brand-2 via-brand to-brand-3 shadow-[0_30px_60px_-30px_var(--c-brand-glow)]">
-              <div className="dotgrid opacity-20" aria-hidden />
+              {showImage ? (
+                <>
+                  <img
+                    src={imageSrc}
+                    alt={`${profile.name} 的照片或 3D 渲染`}
+                    className={`absolute inset-0 h-full w-full ${
+                      profile.heroImageFit === 'contain'
+                        ? 'object-contain'
+                        : 'object-cover'
+                    }`}
+                    loading="eager"
+                    decoding="async"
+                    draggable={false}
+                    onError={() => setImageOk(false)}
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
+                  />
+                </>
+              ) : (
+                <>
+                  <div className="dotgrid opacity-20" aria-hidden />
+                  <div className="absolute inset-0 grid place-items-center">
+                    <span className="text-[7rem] leading-none font-semibold tracking-[-0.06em] text-white/95 select-none">
+                      {profile.name.slice(0, 1)}
+                    </span>
+                  </div>
+                </>
+              )}
+
               <span className="absolute top-2 left-2 size-2 border border-white/50" aria-hidden />
               <span className="absolute top-2 right-2 size-2 border border-white/50" aria-hidden />
 
-              <div className="absolute inset-0 grid place-items-center">
-                <span className="text-[7rem] leading-none font-semibold tracking-[-0.06em] text-white/95 select-none">
-                  {profile.name.slice(0, 1)}
-                </span>
-              </div>
-
-              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/20 bg-black/10 px-4 py-2 font-mono text-[9px] tracking-[0.14em] text-white/90 uppercase">
+              <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-white/20 bg-black/30 px-4 py-2 font-mono text-[9px] tracking-[0.14em] text-white/90 uppercase backdrop-blur-sm">
                 <span>Since {profile.since}</span>
                 <span>{profile.location.split(' · ')[0]}</span>
               </div>
