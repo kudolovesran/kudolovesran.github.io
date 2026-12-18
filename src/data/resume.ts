@@ -64,6 +64,7 @@ export type Education = {
   degree: string
   period: string
   detail: string
+  tags?: string[]
 }
 
 export type Resume = {
@@ -311,6 +312,16 @@ export const resume: Resume = {
       degree: '商务英语 · 本科',
       period: '2020.09 — 2024.06',
       detail: '主修国际市场营销、国际贸易实务、商务英语函电、跨文化交际与翻译等课程。',
+      tags: [
+        '国际市场营销',
+        '国际结算',
+        '国际贸易实务',
+        '商务英语函电',
+        '外贸单证实务',
+        '跨文化交际',
+        '翻译',
+        '经济学',
+      ],
     },
   ],
 

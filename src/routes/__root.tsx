@@ -5,7 +5,9 @@ import {
   Outlet,
   useRouterState,
 } from '@tanstack/react-router'
+import { motion, useReducedMotion } from 'motion/react'
 import { useEffect } from 'react'
+import type { ReactNode } from 'react'
 import { resumeQueryOptions } from '../api/resume'
 import { CommandPalette } from '../components/CommandPalette'
 import { SiteNav } from '../components/SiteNav'
@@ -45,18 +47,38 @@ function RootLayout() {
       <HeadContent />
       <ScrollToTop />
       {isLanding ? (
-        <Outlet />
+        <PageFade>
+          <Outlet />
+        </PageFade>
       ) : (
         <div className="relative flex min-h-dvh flex-col">
           <SiteNav />
           <main className="flex-1 pt-16">
-            <Outlet />
+            <PageFade>
+              <Outlet />
+            </PageFade>
           </main>
           <SiteFooter />
           <CommandPalette />
         </div>
       )}
     </>
+  )
+}
+
+function PageFade({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const reduce = useReducedMotion()
+
+  return (
+    <motion.div
+      key={pathname}
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.28, ease: 'easeOut' }}
+    >
+      {children}
+    </motion.div>
   )
 }
 

@@ -181,8 +181,20 @@ export function SkillsGrid({ groups }: { groups: SkillGroup[] }) {
       {groups.map((group) => (
         <Card
           key={group.title}
+          onPointerMove={(event) => {
+            const rect = event.currentTarget.getBoundingClientRect()
+            event.currentTarget.style.setProperty(
+              '--spot-x',
+              `${event.clientX - rect.left}px`,
+            )
+            event.currentTarget.style.setProperty(
+              '--spot-y',
+              `${event.clientY - rect.top}px`,
+            )
+          }}
           className="group/skill skill-card relative overflow-hidden p-5"
         >
+          <span aria-hidden className="skill-spotlight" />
           <div className="relative z-10 flex items-baseline justify-between gap-3">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
               <span className="size-1.5 rounded-full bg-brand/60 transition-transform duration-300 group-hover/skill:scale-150" />
@@ -223,15 +235,33 @@ export function EducationBody({
     <div className="space-y-3">
       {education.map((item, index) => {
         const card = (
-          <Card key={item.school} className="edu-card p-5">
+          <Card key={item.school} className="edu-card relative overflow-hidden p-5">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h3 className="edu-school font-semibold tracking-tight">{item.school}</h3>
+              <h3 className="edu-school flex items-center gap-2 font-semibold tracking-tight">
+                <span className="edu-dot size-1.5 rounded-full bg-brand" aria-hidden />
+                {item.school}
+              </h3>
               <span className="text-sm text-ink-2">{item.degree}</span>
               <span className="ml-auto font-mono text-[11px] text-ink-3">
                 {item.period}
               </span>
             </div>
             <p className="mt-2 text-[13.5px] text-ink-2">{item.detail}</p>
+
+            {item.tags && (
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {item.tags.map((tag, tagIndex) => (
+                  <Badge
+                    key={tag}
+                    variant="chip"
+                    className="edu-tag"
+                    style={{ '--i': tagIndex } as CSSProperties}
+                  >
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            )}
           </Card>
         )
 

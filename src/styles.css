@@ -466,6 +466,11 @@
     var(--c-brand-3)
   );
   opacity: 0.2;
+  mask-image: repeating-linear-gradient(
+    to bottom,
+    #000 0 18px,
+    transparent 18px 24px
+  );
 }
 
 .timeline-grow {
@@ -477,6 +482,11 @@
   );
   transform-origin: top;
   will-change: transform;
+  mask-image: repeating-linear-gradient(
+    to bottom,
+    #000 0 18px,
+    transparent 18px 24px
+  );
 }
 
 .timeline-dot {
@@ -567,6 +577,24 @@
     box-shadow 0.25s ease;
 }
 
+.skill-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    color-mix(in oklab, var(--c-brand) 14%, transparent),
+    transparent 68%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.skill-card:hover .skill-spotlight {
+  opacity: 1;
+}
+
 .skill-card::after {
   content: '';
   position: absolute;
@@ -622,6 +650,55 @@
 
 /* ---------- 教育页悬停强调（调用 Animate.css 的 pulse） ---------- */
 
+.edu-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-brand), var(--c-brand-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-card:hover::after {
+  transform: scaleX(1);
+}
+
+.edu-dot {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-card:hover .edu-dot {
+  transform: scale(1.8);
+}
+
+.edu-tag {
+  animation: chip-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 28ms);
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.edu-tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--c-brand);
+  color: var(--c-brand);
+}
+
+.edu-honor {
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.edu-honor:hover {
+  transform: translateX(3px);
+  color: var(--c-ink);
+}
+
 .edu-card:hover .edu-school,
 .edu-honor:hover .edu-dash {
   animation: edu-pulse 0.9s ease-in-out;
@@ -649,6 +726,30 @@
 .page-icon svg {
   overflow: visible;
   animation: page-icon-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-icon svg :is(path, circle, rect):not([fill='currentColor']) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: page-icon-draw 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-icon svg > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.page-icon svg > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.page-icon svg > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes page-icon-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .page-icon:hover {
@@ -712,12 +813,10 @@
 /* ---------- 编辑部 / 技术图纸风格 ---------- */
 
 body {
-  background-image: linear-gradient(
-    to right,
-    var(--c-line) 1px,
-    transparent 1px
-  );
-  background-size: 25% 100%;
+  background-image:
+    linear-gradient(to right, var(--c-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--c-line) 1px, transparent 1px);
+  background-size: 80px 80px;
   background-attachment: fixed;
 }
 
@@ -941,6 +1040,25 @@ html:has(.landing) {
   color: transparent;
 }
 
+.landing-title-icon {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  color: #ff8a5c;
+}
+
+.landing-title-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.landing-title-icon svg :is(path, circle) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: page-icon-draw 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .landing-hero::before {
   content: '';
   position: absolute;
@@ -1044,6 +1162,11 @@ html:has(.landing) {
 
   .landing-marquee {
     animation: none;
+  }
+
+  .landing-title-icon svg :is(path, circle) {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
   }
 
   .landing .animate-pulse {
@@ -1222,8 +1345,26 @@ html:has(.landing) {
     animation: none;
   }
 
+  .edu-tag {
+    animation: none !important;
+  }
+
+  .edu-tag:hover,
+  .edu-honor:hover {
+    transform: none;
+  }
+
+  .edu-card::after {
+    transition: none;
+  }
+
   .page-icon svg {
     animation: none !important;
+  }
+
+  .page-icon svg :is(path, circle, rect) {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
   }
 
   .icon-needle,

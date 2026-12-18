@@ -21,12 +21,12 @@ const GHOST_BUTTON =
 const DARK_CARD = 'rounded-2xl border-white/10 bg-white/[0.04]'
 
 const NAV = [
-  { id: 'about', label: '关于' },
-  { id: 'experience', label: '经历' },
-  { id: 'skills', label: '能力' },
-  { id: 'education', label: '教育' },
-  { id: 'contact', label: '联系' },
-]
+  { to: '/about', label: '关于' },
+  { to: '/experience', label: '经历' },
+  { to: '/skills', label: '能力' },
+  { to: '/education', label: '教育' },
+  { to: '/contact', label: '联系' },
+] as const
 
 function scrollTo(id: string) {
   const element = document.getElementById(id)
@@ -212,7 +212,7 @@ export function LandingPage() {
   return (
     <div id="top" className="landing">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#08080b]/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-10 px-5 sm:px-6">
           <button
             type="button"
             onClick={() => scrollTo('top')}
@@ -228,18 +228,18 @@ export function LandingPage() {
 
           <nav className="hidden items-center gap-7 md:flex">
             {NAV.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollTo(item.id)}
-                className="font-mono text-[12px] tracking-[0.14em] text-white/50 uppercase transition hover:text-white"
+              <Link
+                key={item.to}
+                to={item.to}
+                className="group relative font-mono text-[12px] tracking-[0.14em] text-white/50 uppercase transition hover:text-white"
               >
                 {item.label}
-              </button>
+                <span className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-white/60 transition-transform duration-300 group-hover:scale-x-100" />
+              </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2">
             <button
               type="button"
               onClick={() => setMenuOpen((value) => !value)}
@@ -267,20 +267,17 @@ export function LandingPage() {
           <div className="border-t border-white/10 bg-[#08080b] md:hidden">
             <nav className="mx-auto grid max-w-6xl gap-1 px-5 py-3">
               {NAV.map((item, index) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    scrollTo(item.id)
-                    setMenuOpen(false)
-                  }}
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-white/60 transition hover:bg-white/5 hover:text-white"
                 >
                   {item.label}
                   <span className="font-mono text-[9px] text-white/25">
                     0{index + 1}
                   </span>
-                </button>
+                </Link>
               ))}
             </nav>
           </div>
@@ -309,7 +306,19 @@ export function LandingPage() {
                   key="eyebrow"
                   className="flex items-center gap-2 font-mono text-[10px] tracking-[0.24em] text-white/45 uppercase"
                 >
-                  <span className="size-1.5 rounded-full bg-[#ff8a5c]" />
+                  <span className="landing-title-icon" aria-hidden>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.4}
+                      strokeLinecap="round"
+                    >
+                      <path pathLength={1} d="M3 7h9M3 12h18M3 17h5" />
+                      <circle pathLength={1} cx="18" cy="7" r="2" />
+                      <circle pathLength={1} cx="14" cy="17" r="2" />
+                    </svg>
+                  </span>
                   Workflow Maintenance / Xiamen
                 </p>,
                 <h1
@@ -337,12 +346,11 @@ export function LandingPage() {
                   {landing.intro}
                 </p>,
                 <div key="cta" className="mt-8 flex flex-wrap gap-3">
-                  <Button
-                    className={PRIMARY_BUTTON}
-                    onClick={() => scrollTo('experience')}
-                  >
-                    查看经历
-                    <ArrowRightIcon className="size-4" />
+                  <Button asChild className={PRIMARY_BUTTON}>
+                    <Link to="/experience">
+                      查看经历
+                      <ArrowRightIcon className="size-4" />
+                    </Link>
                   </Button>
                   <Button asChild className={GHOST_BUTTON}>
                     <Link to="/print" search={{ auto: true }}>
