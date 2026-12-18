@@ -12,6 +12,13 @@ import { Button } from './ui/button'
 import { Card } from './ui/card'
 import { ShineButton } from './ui/shine-button'
 
+const EXPERIENCE_GRADIENTS: [string, string][] = [
+  ['#dc2626', '#ea580c'],
+  ['#9333ea', '#c026d3'],
+  ['#2563eb', '#4f46e5'],
+  ['#0d9488', '#0891b2'],
+]
+
 export function AboutBody({ profile }: { profile: Profile }) {
   return (
     <div className="grid gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
@@ -91,7 +98,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
   }, [items.length])
 
   return (
-    <ol ref={listRef} className="relative space-y-6">
+    <ol ref={listRef} className="relative">
       <span aria-hidden className="timeline-rail" />
       <span
         aria-hidden
@@ -99,38 +106,63 @@ export function ExperienceList({ items }: { items: Experience[] }) {
         style={{ transform: `scaleY(${progress})` }}
       />
 
-      {items.map((item, index) => (
-        <li key={item.company} className="relative pl-8 sm:pl-9">
-          <span
-            data-timeline-dot
-            className={cn(
-              'timeline-dot absolute top-[10px] left-[2px] size-[9px] rounded-full border-2',
-              index <= reached && 'is-reached',
-            )}
-            aria-hidden
-          />
+      {items.map((item, index) => {
+        const [from, to] = EXPERIENCE_GRADIENTS[index % EXPERIENCE_GRADIENTS.length]!
+        const on = index <= reached
 
-          <Card className="card-hover p-5">
-            <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-              <span className="grid size-7 place-items-center rounded-md border border-line bg-soft font-mono text-[11px] text-ink-2">
+        return (
+          <li key={item.company} className="relative pb-10 pl-14 last:pb-0 sm:pl-16">
+            <span
+              aria-hidden
+              className="experience-glow absolute top-1.5 left-1.5 size-12 -translate-x-3 -translate-y-3 rounded-full opacity-60 blur-lg"
+              style={{ background: from }}
+            />
+
+            <span
+              data-timeline-dot
+              className={cn(
+                'experience-node absolute top-0 left-0 z-10 grid size-9 place-items-center rounded-full border bg-canvas shadow-sm transition-opacity duration-500',
+                on ? 'opacity-100' : 'opacity-40',
+              )}
+              style={{ borderColor: `${from}55` }}
+            >
+              <span
+                className="grid size-5 place-items-center rounded-[6px] text-[10px] font-semibold text-white"
+                style={{ backgroundImage: `linear-gradient(135deg, ${from}, ${to})` }}
+              >
                 {item.monogram}
               </span>
-              <h3 className="font-semibold tracking-tight">{item.company}</h3>
-              <span className="text-sm text-ink-2">· {item.role}</span>
-              <span className="ml-auto font-mono text-[11px] text-ink-3">
-                {item.period}
-              </span>
-            </div>
+            </span>
 
-            <p className="mt-2 font-mono text-[11px] text-ink-3">{item.location}</p>
+            <p className="font-mono text-[10px] tracking-[0.2em] text-ink-3 uppercase">
+              经历 {String(index + 1).padStart(2, '0')}
+            </p>
 
-            <ul className="mt-3 space-y-1.5">
+            <h3
+              className="experience-title mt-1 bg-clip-text text-[clamp(1.6rem,4vw,2.4rem)] leading-tight font-semibold tracking-[-0.03em] text-transparent"
+              style={{ backgroundImage: `linear-gradient(90deg, ${from}, ${to})` }}
+            >
+              {item.company}
+            </h3>
+
+            <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-ink-2">
+              <span>{item.role}</span>
+              <span className="h-3 w-px bg-line-strong" />
+              <span className="font-mono text-[11px] text-ink-3">{item.period}</span>
+              <span className="font-mono text-[11px] text-ink-3">· {item.location}</span>
+            </p>
+
+            <ul className="mt-4 divide-y divide-dashed divide-line">
               {item.highlights.map((highlight) => (
                 <li
                   key={highlight}
-                  className="flex gap-2.5 text-[13.5px] leading-relaxed text-ink-2"
+                  className="flex gap-3 py-2.5 text-[13.5px] leading-relaxed text-ink-2"
                 >
-                  <span className="mt-2.5 h-px w-3 shrink-0 bg-brand/70" aria-hidden />
+                  <span
+                    className="mt-2 h-px w-3 shrink-0"
+                    style={{ backgroundImage: `linear-gradient(90deg, ${from}, ${to})` }}
+                    aria-hidden
+                  />
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -143,9 +175,9 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                 </Badge>
               ))}
             </div>
-          </Card>
-        </li>
-      ))}
+          </li>
+        )
+      })}
     </ol>
   )
 }

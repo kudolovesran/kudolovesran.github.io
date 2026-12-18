@@ -453,17 +453,30 @@
   position: absolute;
   top: 14px;
   bottom: 14px;
-  left: 6px;
-  width: 1px;
+  left: 17px;
+  width: 1.5px;
   border-radius: 999px;
 }
 
 .timeline-rail {
-  background: var(--c-line);
+  background: linear-gradient(
+    to bottom,
+    #dc2626,
+    #c026d3 35%,
+    #4f46e5 68%,
+    #0891b2
+  );
+  opacity: 0.18;
 }
 
 .timeline-grow {
-  background: linear-gradient(to bottom, var(--c-brand), var(--c-brand-2));
+  background: linear-gradient(
+    to bottom,
+    #dc2626,
+    #c026d3 35%,
+    #4f46e5 68%,
+    #0891b2
+  );
   transform-origin: top;
   will-change: transform;
 }
@@ -784,6 +797,21 @@ body {
   .work-tone-1,
   .work-tone-2 {
     display: none !important;
+  }
+
+  .experience-glow {
+    display: none !important;
+  }
+
+  .timeline-rail {
+    background: var(--c-line) !important;
+    opacity: 1 !important;
+  }
+
+  .experience-title {
+    background: none !important;
+    color: var(--c-ink) !important;
+    -webkit-text-fill-color: var(--c-ink) !important;
   }
 }
 
