@@ -730,6 +730,64 @@ body {
   background-clip: border-box;
 }
 
+/* 首屏技术标注与轨道环 */
+.hero-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--c-line-strong);
+  pointer-events: none;
+}
+
+.hero-corner-tl {
+  top: 12px;
+  left: 12px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.hero-corner-tr {
+  top: 12px;
+  right: 12px;
+  border-top: 1px solid;
+  border-right: 1px solid;
+}
+
+.hero-corner-bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 1px solid;
+  border-left: 1px solid;
+}
+
+.hero-corner-br {
+  right: 12px;
+  bottom: 12px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.hero-orbit {
+  position: absolute;
+  border: 1px solid color-mix(in oklab, var(--c-line-strong) 70%, transparent);
+  border-radius: 999px;
+  pointer-events: none;
+  animation: orbit-spin 90s linear infinite;
+}
+
+.hero-orbit-slow {
+  border-style: dashed;
+  border-color: color-mix(in oklab, var(--c-line) 80%, transparent);
+  animation-duration: 140s;
+  animation-direction: reverse;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* 去掉柔光与点阵，保留干净纸面 */
 .aurora,
 .dot-mask,
@@ -826,6 +884,11 @@ body {
   }
 
   .experience-glow {
+    display: none !important;
+  }
+
+  .hero-corner,
+  .hero-orbit {
     display: none !important;
   }
 
@@ -955,6 +1018,10 @@ body {
   .hero-name,
   .rise,
   .status-dot::after {
+    animation: none !important;
+  }
+
+  .hero-orbit {
     animation: none !important;
   }
 
