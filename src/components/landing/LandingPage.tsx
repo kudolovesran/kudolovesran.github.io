@@ -122,10 +122,7 @@ function WorkflowPanel() {
                   <motion.div
                     className="h-full origin-left rounded-full bg-gradient-to-r from-[#ff6b2c] via-[#a78bfa] to-[#22d3ee] shadow-[0_0_14px_rgba(255,107,44,0.35)]"
                     initial={reduce ? false : { scaleX: 0 }}
-                    whileInView={
-                      reduce ? undefined : { scaleX: row.value / 100 }
-                    }
-                    viewport={{ once: true }}
+                    animate={reduce ? undefined : { scaleX: row.value / 100 }}
                     transition={{
                       duration: 1.1,
                       delay: 0.45 + index * 0.12,
