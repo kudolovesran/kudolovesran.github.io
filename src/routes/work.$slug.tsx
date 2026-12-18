@@ -50,7 +50,7 @@ function ProjectPage() {
           <span className="h-3 w-px bg-ink" />
           <span>{project.role}</span>
         </p>
-        <h1 className="mt-3 text-[clamp(2.25rem,5vw,3.75rem)] leading-[0.98] font-semibold tracking-[-0.04em]">
+        <h1 className="mt-3 text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.04] font-display">
           {project.name}
         </h1>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-2">

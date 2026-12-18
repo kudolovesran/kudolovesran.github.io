@@ -213,7 +213,7 @@ export function LandingPage() {
                 </p>,
                 <h1
                   key="title"
-                  className="mt-6 text-[clamp(2.1rem,5vw,4.1rem)] leading-[1.0] font-semibold tracking-[-0.045em] text-white"
+                  className="mt-6 text-[clamp(2.1rem,5vw,4.1rem)] leading-[1.06] font-display text-white"
                 >
                   <span className="block whitespace-nowrap">把重复的事，</span>
                   <span className="landing-gradient-text block whitespace-nowrap">
@@ -301,7 +301,7 @@ export function LandingPage() {
           <Reveal>
             <SectionLabel no="01" label="关于" />
             <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-              <h2 className="max-w-2xl text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-white">
+              <h2 className="max-w-2xl text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] font-display text-white">
                 稳住细节，
                 <span className="text-white/35">也接得住变化。</span>
               </h2>
@@ -348,7 +348,7 @@ export function LandingPage() {
             <div className="lg:sticky lg:top-28 lg:self-start">
               <Reveal>
                 <SectionLabel no="02" label="经历" />
-                <h2 className="mt-6 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-white">
+                <h2 className="mt-6 text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] font-display text-white">
                   四段经历，
                   <br />
                   <span className="text-white/35">一条链路。</span>
@@ -407,7 +407,7 @@ export function LandingPage() {
         >
           <Reveal>
             <SectionLabel no="03" label="能力" />
-            <h2 className="mt-6 max-w-3xl text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-white">
+            <h2 className="mt-6 max-w-3xl text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] font-display text-white">
               语言、工具，
               <span className="text-white/35">和做事的方式。</span>
             </h2>
@@ -448,7 +448,7 @@ export function LandingPage() {
         >
           <Reveal>
             <SectionLabel no="04" label="教育" />
-            <h2 className="mt-6 max-w-2xl text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-white">
+            <h2 className="mt-6 max-w-2xl text-[clamp(2rem,4.5vw,3.4rem)] leading-[1.02] font-display text-white">
               商务英语，
               <span className="text-white/35">跨文化的底子。</span>
             </h2>
@@ -516,7 +516,7 @@ export function LandingPage() {
               </div>
               <div className="relative">
                 <SectionLabel no="05" label="联系" />
-                <h2 className="mt-6 max-w-2xl text-[clamp(2.2rem,5vw,4rem)] leading-[0.98] font-semibold tracking-[-0.04em] text-white">
+                <h2 className="mt-6 max-w-2xl text-[clamp(2.2rem,5vw,4rem)] leading-[1.02] font-display text-white">
                   聊聊流程
                   <br />
                   <span className="landing-gradient-text">可以怎么维护。</span>

@@ -27,7 +27,7 @@ export function PageShell({ page, children }: PageShellProps) {
                 <span className="h-3 w-px bg-ink" />
                 {page.en}
               </p>
-              <h1 className="mt-2 text-[clamp(2.5rem,6vw,4.25rem)] leading-[0.95] font-semibold tracking-[-0.04em]">
+              <h1 className="mt-2 text-[clamp(2.5rem,6vw,4.25rem)] leading-[1.04] font-display">
                 {page.label}
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-2">
