@@ -10,8 +10,8 @@
 
 ## 文件
 
-- `public/fonts/SmileySans-subset.woff2` — 约 16 KB，只含大标题用字。
-- `public/fonts/MiSans-subset.woff2` — 约 237 KB，覆盖全站正文用字，保留 `wght` 可变轴。
+- `public/fonts/SmileySans-subset.woff2` — 约 97 KB，覆盖全站字符集，避免标题里的岗位名、公司名缺字回退。
+- `public/fonts/MiSans-subset.woff2` — 约 241 KB，覆盖全站正文用字，保留 `wght` 可变轴。
 - `scripts/font-charset.txt` — 当前扫描出的字符集，方便比对。
 
 ## 重新生成
@@ -29,7 +29,7 @@ python scripts/subset-fonts.py
 2. 首次运行时把源字体下载到 `.font-sources/`（已 gitignore）；
 3. 输出两份 `woff2` 到 `public/fonts/`。
 
-得意黑只保留 `scripts/subset-fonts.py` 里 `DISPLAY_TEXT` 声明的字符，所以改了大标题记得同步该字符串。
+得意黑与 MiSans 使用同一份字符集，所以标题、岗位名、公司名不会出现个别字回退到另一种字体。
 
 ## 排版约定
 

@@ -8,16 +8,13 @@
 
 说明：
     - 扫描 src/ 与 index.html 里出现的所有字符，生成 scripts/font-charset.txt。
-    - 得意黑（标题）只取首屏与 H1/H2 需要的字，体积要小，所以额外限定在
-      DISPLAY_TEXT 里；改了大标题文案后记得同步这个字符串。
+    - 得意黑（标题）与 MiSans（正文）都按同一份字符集子集化，避免标题里的
+      岗位名、公司名出现缺字回退到正文字体，导致同一句里混用两种字形。
     - 输出到 public/fonts/*.woff2，构建时由 Vite 直接拷贝。
 """
 
 from __future__ import annotations
 
-import io
-import re
-import sys
 import urllib.request
 from pathlib import Path
 
@@ -32,16 +29,6 @@ SOURCES = {
     "MiSansVF.ttf": "https://raw.githubusercontent.com/dsrkafuu/misans/main/raw/Normal/MiSansVF.ttf",
     "SmileySans.woff2": "https://cdn.jsdelivr.net/npm/@fontsource/smiley-sans@5.2.2/files/smiley-sans-chinese-simplified-400-italic.woff2",
 }
-
-# 得意黑只用在这些大标题上；改文案后同步这里再跑一次脚本。
-DISPLAY_TEXT = (
-    "把重复的事，做成稳定的流程。稳住细节，也接得住变化。四段经历，一条链路。"
-    "语言、工具，和做事的方式。商务英语，跨文化的底子。聊聊流程可以怎么维护。"
-    "关于经历成果专长教育联系机票报价方案库多语种询盘回复模板外贸订单与售后跟进"
-    "祁婧工作流维护"
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-    " ·—…“”‘’《》、，。！？：；（）【】%/-+"
-)
 
 EXTRA = "·—…“”‘’《》、，。！？：；（）【】0123456789%/-+"
 
@@ -95,12 +82,7 @@ def main() -> int:
 
     FONT_DIR.mkdir(parents=True, exist_ok=True)
     build(download("MiSansVF.ttf", SOURCES["MiSansVF.ttf"]), charset, FONT_DIR / "MiSans-subset.woff2")
-
-    display = "".join(sorted(set(DISPLAY_TEXT)))
-    missing = [c for c in display if ord(c) > 0x2E80 and c not in charset]
-    if missing:
-        print(f"提示：标题字体包含站点未出现的字：{''.join(missing)}", file=sys.stderr)
-    build(download("SmileySans.woff2", SOURCES["SmileySans.woff2"]), display, FONT_DIR / "SmileySans-subset.woff2")
+    build(download("SmileySans.woff2", SOURCES["SmileySans.woff2"]), charset, FONT_DIR / "SmileySans-subset.woff2")
     return 0
 
 
