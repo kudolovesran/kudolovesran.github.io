@@ -1128,19 +1128,6 @@ html:has(.landing) {
   color: #ffffff;
 }
 
-.landing-gradient-text {
-  background-image: linear-gradient(
-    100deg,
-    #ff8a5c 0%,
-    #ffb36b 30%,
-    #a78bfa 65%,
-    #22d3ee 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .landing-title-icon {
   display: grid;
   width: 18px;

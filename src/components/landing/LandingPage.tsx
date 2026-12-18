@@ -3,11 +3,28 @@ import { motion, useReducedMotion } from 'motion/react'
 import { landing } from '../../data/landing'
 import { ArrowRightIcon } from '../Icons'
 import { Button } from '../ui/button'
+import { CanvasText } from '../ui/canvas-text'
 
 const PRIMARY_BUTTON =
   'h-11 rounded-full border-white bg-white px-6 font-sans text-sm font-medium tracking-normal text-black hover:bg-white/90 hover:text-black'
 const GHOST_BUTTON =
   'h-11 rounded-full border-white/20 bg-transparent px-6 font-sans text-sm font-medium tracking-normal text-white hover:border-white/60 hover:bg-white/5 hover:text-white'
+
+/** 首屏第二行：保留原来的品牌渐变，叠加 canvas 曲线的流光 */
+const HEADLINE_FILL = ['#ff8a5c', '#ffb36b', '#f3a0a8', '#c79cf0', '#a78bfa', '#6fc3f7', '#22d3ee']
+
+const HEADLINE_LINES = [
+  'rgba(255, 255, 255, 0.4)',
+  'rgba(255, 255, 255, 0.34)',
+  'rgba(255, 255, 255, 0.29)',
+  'rgba(255, 255, 255, 0.24)',
+  'rgba(255, 255, 255, 0.2)',
+  'rgba(255, 255, 255, 0.16)',
+  'rgba(255, 255, 255, 0.12)',
+  'rgba(255, 255, 255, 0.09)',
+  'rgba(255, 255, 255, 0.06)',
+  'rgba(255, 255, 255, 0.03)',
+]
 
 function WorkflowPanel() {
   const reduce = useReducedMotion()
@@ -177,9 +194,15 @@ export function LandingPage() {
                   className="mt-6 text-[clamp(2.1rem,5vw,4.1rem)] leading-[1.06] font-display text-white"
                 >
                   <span className="block whitespace-nowrap">{landing.headline[0]}</span>
-                  <span className="landing-gradient-text block whitespace-nowrap">
-                    {landing.headline[1]}
-                  </span>
+                  <CanvasText
+                    text={landing.headline[1]}
+                    className="block whitespace-nowrap"
+                    backgroundClassName="bg-[#ff6b2c]"
+                    fillColors={HEADLINE_FILL}
+                    colors={HEADLINE_LINES}
+                    lineGap={4}
+                    animationDuration={20}
+                  />
                 </h1>,
                 <p key="name" className="mt-6 text-lg text-white/70">
                   <span className="mr-3 font-semibold text-white">
