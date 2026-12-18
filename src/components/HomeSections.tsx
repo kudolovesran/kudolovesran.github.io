@@ -4,8 +4,13 @@ import type { Education, Experience, Profile, SkillGroup } from '../data/resume'
 import { ProjectCard } from './ProjectCard'
 import type { Project } from '../data/resume'
 import { cn } from '../lib/cn'
+import { BlurFade } from './magic/blur-fade'
 import { CheckIcon, CopyIcon, GlobeIcon, MailIcon } from './Icons'
 import { PhoneReveal } from './PhoneReveal'
+import { Badge } from './ui/badge'
+import { Button } from './ui/button'
+import { Card } from './ui/card'
+import { ShineButton } from './ui/shine-button'
 
 export function AboutBody({ profile }: { profile: Profile }) {
   return (
@@ -16,16 +21,18 @@ export function AboutBody({ profile }: { profile: Profile }) {
         ))}
       </div>
 
-      <dl className="card divide-y divide-line overflow-hidden text-sm">
-        {profile.facts.map((fact) => (
-          <div key={fact.label} className="flex gap-3 px-4 py-3">
-            <dt className="w-12 shrink-0 font-mono text-[11px] text-ink-3">
-              {fact.label}
-            </dt>
-            <dd className="text-ink-2">{fact.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <Card asChild className="divide-y divide-line overflow-hidden text-sm">
+        <dl>
+          {profile.facts.map((fact) => (
+            <div key={fact.label} className="flex gap-3 px-4 py-3">
+              <dt className="w-12 shrink-0 font-mono text-[11px] text-ink-3">
+                {fact.label}
+              </dt>
+              <dd className="text-ink-2">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Card>
     </div>
   )
 }
@@ -103,7 +110,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
             aria-hidden
           />
 
-          <div className="card card-hover p-5">
+          <Card className="card-hover p-5">
             <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
               <span className="grid size-7 place-items-center rounded-md border border-line bg-soft font-mono text-[11px] text-ink-2">
                 {item.monogram}
@@ -131,12 +138,12 @@ export function ExperienceList({ items }: { items: Experience[] }) {
 
             <div className="mt-4 flex flex-wrap gap-1.5">
               {item.keywords.map((keyword) => (
-                <span key={keyword} className="chip">
+                <Badge key={keyword} variant="chip">
                   {keyword}
-                </span>
+                </Badge>
               ))}
             </div>
-          </div>
+          </Card>
         </li>
       ))}
     </ol>
@@ -157,9 +164,9 @@ export function SkillsGrid({ groups }: { groups: SkillGroup[] }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {groups.map((group) => (
-        <div
+        <Card
           key={group.title}
-          className="group/skill card skill-card relative overflow-hidden p-5"
+          className="group/skill skill-card relative overflow-hidden p-5"
         >
           <div className="relative z-10 flex items-baseline justify-between gap-3">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
@@ -172,16 +179,17 @@ export function SkillsGrid({ groups }: { groups: SkillGroup[] }) {
           </div>
           <div className="relative z-10 mt-3.5 flex flex-wrap gap-1.5">
             {group.items.map((item, index) => (
-              <span
+              <Badge
                 key={item}
-                className="chip skill-chip"
+                variant="chip"
+                className="skill-chip"
                 style={{ '--i': index } as CSSProperties}
               >
                 {item}
-              </span>
+              </Badge>
             ))}
           </div>
-        </div>
+        </Card>
       ))}
     </div>
   )
@@ -190,48 +198,59 @@ export function SkillsGrid({ groups }: { groups: SkillGroup[] }) {
 export function EducationBody({
   education,
   honors,
+  animated = false,
 }: {
   education: Education[]
   honors: string[]
+  animated?: boolean
 }) {
   return (
     <div className="space-y-3">
-      {education.map((item) => (
-        <div
-          key={item.school}
-          className="edu-card card animate__animated animate__fadeInUp p-5"
-          style={{ '--animate-duration': '0.7s' } as CSSProperties}
-        >
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h3 className="edu-school font-semibold tracking-tight">{item.school}</h3>
-            <span className="text-sm text-ink-2">{item.degree}</span>
-            <span className="ml-auto font-mono text-[11px] text-ink-3">
-              {item.period}
-            </span>
-          </div>
-          <p className="mt-2 text-[13.5px] text-ink-2">{item.detail}</p>
-        </div>
-      ))}
+      {education.map((item, index) => {
+        const card = (
+          <Card key={item.school} className="edu-card p-5">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 className="edu-school font-semibold tracking-tight">{item.school}</h3>
+              <span className="text-sm text-ink-2">{item.degree}</span>
+              <span className="ml-auto font-mono text-[11px] text-ink-3">
+                {item.period}
+              </span>
+            </div>
+            <p className="mt-2 text-[13.5px] text-ink-2">{item.detail}</p>
+          </Card>
+        )
+
+        return animated ? (
+          <BlurFade key={item.school} delay={index * 0.06}>
+            {card}
+          </BlurFade>
+        ) : (
+          card
+        )
+      })}
 
       <ul className="grid gap-1.5 pl-1">
-        {honors.map((honor, index) => (
-          <li
-            key={honor}
-            className="edu-honor animate__animated animate__fadeIn flex items-start gap-2.5 text-[13.5px] text-ink-2"
-            style={
-              {
-                animationDelay: `${160 + index * 80}ms`,
-                '--animate-duration': '0.5s',
-              } as CSSProperties
-            }
-          >
-            <span
-              className="edu-dash mt-2.5 h-px w-3 shrink-0 bg-line-strong"
-              aria-hidden
-            />
-            {honor}
-          </li>
-        ))}
+        {honors.map((honor, index) => {
+          const row = (
+            <span className="edu-honor flex items-start gap-2.5 text-[13.5px] text-ink-2">
+              <span
+                className="edu-dash mt-2.5 h-px w-3 shrink-0 bg-line-strong"
+                aria-hidden
+              />
+              {honor}
+            </span>
+          )
+
+          return (
+            <li key={honor}>
+              {animated ? (
+                <BlurFade delay={0.16 + index * 0.06}>{row}</BlurFade>
+              ) : (
+                row
+              )}
+            </li>
+          )
+        })}
       </ul>
     </div>
   )
@@ -251,7 +270,7 @@ export function ContactBody({ profile }: { profile: Profile }) {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-line bg-surface p-6 sm:p-8">
+    <Card className="relative overflow-hidden rounded-2xl p-6 sm:p-8">
       <div className="aurora opacity-80" aria-hidden />
 
       <div className="relative">
@@ -266,28 +285,27 @@ export function ContactBody({ profile }: { profile: Profile }) {
         </p>
 
         <div className="no-print mt-5 flex flex-wrap items-center gap-2">
-          <a href={`mailto:${profile.email}`} className="btn btn-brand">
-            <MailIcon className="size-4" />
-            {profile.email}
-          </a>
-          <button type="button" onClick={copyEmail} className="btn btn-ghost">
+          <ShineButton asChild>
+            <a href={`mailto:${profile.email}`}>
+              <MailIcon className="size-4" />
+              {profile.email}
+            </a>
+          </ShineButton>
+          <Button type="button" variant="outline" onClick={copyEmail}>
             {copied ? (
               <CheckIcon className="size-4 text-brand" />
             ) : (
               <CopyIcon className="size-4" />
             )}
             {copied ? '已复制' : '复制邮箱'}
-          </button>
+          </Button>
           {profile.website && (
-            <a
-              href={profile.website}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-ghost"
-            >
-              <GlobeIcon className="size-4" />
-              {profile.websiteLabel}
-            </a>
+            <Button asChild variant="outline">
+              <a href={profile.website} target="_blank" rel="noreferrer">
+                <GlobeIcon className="size-4" />
+                {profile.websiteLabel}
+              </a>
+            </Button>
           )}
         </div>
 
@@ -308,6 +326,6 @@ export function ContactBody({ profile }: { profile: Profile }) {
           </div>
         </dl>
       </div>
-    </div>
+    </Card>
   )
 }

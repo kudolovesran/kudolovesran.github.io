@@ -5,9 +5,11 @@ import { cn } from '../lib/cn'
 import { openPalette } from '../lib/palette'
 import { findPageByPath, PAGES } from '../lib/pages'
 import { useTheme } from '../lib/theme'
-import { MenuIcon, MoonIcon, SearchIcon, SunIcon, CloseIcon } from './Icons'
+import { MenuIcon, MoonIcon, SearchIcon, SunIcon } from './Icons'
 import { ScrollProgress } from './ScrollProgress'
 import { ThemeMenu } from './ThemeMenu'
+import { Button } from './ui/button'
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from './ui/sheet'
 
 const isMac =
   typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent)
@@ -19,6 +21,10 @@ export function SiteNav() {
   const [marker, setMarker] = useState<{ left: number; width: number } | null>(null)
   const navRef = useRef<HTMLElement>(null)
   const active = findPageByPath(pathname)?.id ?? null
+
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname])
 
   // 让下划线滑到当前页面，而不是每项各自淡入淡出
   useLayoutEffect(() => {
@@ -34,7 +40,6 @@ export function SiteNav() {
     }
 
     const sync = () => {
-      // 下划线只覆盖文字宽度，视觉上比整块按钮更轻
       setMarker({
         left: link.offsetLeft + 12,
         width: Math.max(link.offsetWidth - 24, 8),
@@ -46,17 +51,6 @@ export function SiteNav() {
     observer.observe(nav)
     return () => observer.disconnect()
   }, [active, pathname])
-
-  useEffect(() => {
-    setMenuOpen(false)
-  }, [pathname])
-
-  useEffect(() => {
-    if (!menuOpen) return
-    const close = () => setMenuOpen(false)
-    window.addEventListener('scroll', close, { passive: true, once: true })
-    return () => window.removeEventListener('scroll', close)
-  }, [menuOpen])
 
   return (
     <header className="no-print site-header fixed inset-x-0 top-0 z-40">
@@ -125,68 +119,87 @@ export function SiteNav() {
             >
               <SearchIcon className="size-3.5" />
               <span className="hidden sm:inline">搜索</span>
-              <span className="kbd hidden sm:inline-flex">{isMac ? '⌘' : 'Ctrl'} K</span>
+              <span className="kbd hidden sm:inline-flex">
+                {isMac ? '⌘' : 'Ctrl'} K
+              </span>
             </button>
 
             <ThemeMenu />
 
-            <button
-              type="button"
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={toggleTheme}
-              className="icon-btn"
               aria-label={resolved === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
               title={resolved === 'dark' ? '浅色' : '深色'}
             >
               {resolved === 'dark' ? <SunIcon /> : <MoonIcon />}
-            </button>
+            </Button>
 
-            <button
-              type="button"
-              onClick={() => setMenuOpen((value) => !value)}
-              className="icon-btn md:hidden"
-              aria-label={menuOpen ? '关闭菜单' : '打开菜单'}
-              aria-expanded={menuOpen}
-            >
-              {menuOpen ? <CloseIcon /> : <MenuIcon />}
-            </button>
+            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="md:hidden"
+                  aria-label="打开菜单"
+                >
+                  <MenuIcon />
+                </Button>
+              </SheetTrigger>
+
+              <SheetContent aria-describedby={undefined}>
+                <SheetTitle className="sr-only">页面导航</SheetTitle>
+
+                <div className="flex items-center gap-2.5 border-b border-line px-5 py-4 pr-16">
+                  <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-brand to-brand-2 text-sm font-semibold text-white">
+                    {resume.profile.name.slice(0, 1)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold">
+                      {resume.profile.name}
+                    </p>
+                    <p className="truncate font-mono text-[10px] text-ink-3">
+                      {resume.profile.role}
+                    </p>
+                  </div>
+                </div>
+
+                <nav className="grid gap-1 p-3" aria-label="移动端导航">
+                  {PAGES.map((page) => {
+                    const on = active === page.id
+                    return (
+                      <Link
+                        key={page.id}
+                        to={page.to}
+                        aria-current={on ? 'page' : undefined}
+                        onClick={() => setMenuOpen(false)}
+                        className={cn(
+                          'flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors duration-200',
+                          on
+                            ? 'bg-brand-soft text-brand'
+                            : 'text-ink-2 hover:bg-soft hover:text-ink',
+                        )}
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <span className="font-mono text-[10px] text-ink-3">
+                            {page.no}
+                          </span>
+                          {page.label}
+                        </span>
+                        <span className="font-mono text-[10px] text-ink-3">
+                          {page.en}
+                        </span>
+                      </Link>
+                    )
+                  })}
+                </nav>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
 
         <ScrollProgress />
-
-        {menuOpen && (
-          <div className="palette-in absolute inset-x-0 top-full border-b border-line bg-canvas px-5 py-3 shadow-lg md:hidden">
-            <nav className="grid gap-1" aria-label="移动端导航">
-              {PAGES.map((page, index) => {
-                const on = active === page.id
-                return (
-                  <Link
-                    key={page.id}
-                    to={page.to}
-                    aria-current={on ? 'page' : undefined}
-                    style={{ animationDelay: `${40 + index * 28}ms` }}
-                    className={cn(
-                      'menu-item-in flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition-colors duration-200',
-                      on ? 'bg-brand-soft text-brand' : 'text-ink-2 hover:bg-soft hover:text-ink',
-                    )}
-                  >
-                    <span>{page.label}</span>
-                    <span className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] text-ink-3">{page.en}</span>
-                      <span
-                        aria-hidden
-                        className={cn(
-                          'h-px w-3 bg-brand transition-opacity duration-200',
-                          on ? 'opacity-100' : 'opacity-0',
-                        )}
-                      />
-                    </span>
-                  </Link>
-                )
-              })}
-            </nav>
-          </div>
-        )}
       </div>
     </header>
   )

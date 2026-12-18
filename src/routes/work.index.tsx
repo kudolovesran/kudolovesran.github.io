@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { resumeQueryOptions } from '../api/resume'
 import { PageShell } from '../components/PageShell'
+import { BlurFade } from '../components/magic/blur-fade'
 import { ProjectsGrid } from '../components/HomeSections'
 import { findPage } from '../lib/pages'
 
@@ -22,7 +23,9 @@ function WorkPage() {
 
   return (
     <PageShell page={page}>
-      <ProjectsGrid projects={data.projects} />
+      <BlurFade>
+        <ProjectsGrid projects={data.projects} />
+      </BlurFade>
     </PageShell>
   )
 }

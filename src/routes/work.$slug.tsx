@@ -1,6 +1,8 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { resumeQueryOptions } from '../api/resume'
 import { ArrowLeftIcon, ArrowRightIcon } from '../components/Icons'
+import { Button } from '../components/ui/button'
+import { Card } from '../components/ui/card'
 
 export const Route = createFileRoute('/work/$slug')({
   loader: async ({ params, context }) => {
@@ -81,14 +83,14 @@ function ProjectPage() {
 
       <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {project.metrics.map((metric) => (
-          <div key={metric.label} className="card px-4 py-3">
+          <Card key={metric.label} className="px-4 py-3">
             <dd className="font-mono text-xl font-semibold text-brand">
               {metric.value}
             </dd>
             <dt className="mt-1 font-mono text-[10px] tracking-wider text-ink-3">
               {metric.label}
             </dt>
-          </div>
+          </Card>
         ))}
       </dl>
 
@@ -144,16 +146,12 @@ function ProjectPage() {
         {project.links.length > 0 && (
           <section className="flex flex-wrap gap-2">
             {project.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost"
-              >
-                {link.label}
-                <ArrowRightIcon className="size-3.5" />
-              </a>
+              <Button asChild key={link.href} variant="outline">
+                <a href={link.href} target="_blank" rel="noreferrer">
+                  {link.label}
+                  <ArrowRightIcon className="size-3.5" />
+                </a>
+              </Button>
             ))}
           </section>
         )}
@@ -188,9 +186,9 @@ function ProjectNotFound() {
           这个成果还没写
         </h1>
         <p className="mt-2 text-sm text-ink-2">换一个成果看看，或者回到成果列表。</p>
-        <Link to="/work" className="btn btn-brand mt-6">
-          回到成果
-        </Link>
+        <Button asChild className="mt-6">
+          <Link to="/work">回到成果</Link>
+        </Button>
       </div>
     </div>
   )

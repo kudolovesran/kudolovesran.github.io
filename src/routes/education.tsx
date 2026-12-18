@@ -22,7 +22,7 @@ function EducationPage() {
 
   return (
     <PageShell page={page}>
-      <EducationBody education={data.education} honors={data.honors} />
+      <EducationBody education={data.education} honors={data.honors} animated />
     </PageShell>
   )
 }

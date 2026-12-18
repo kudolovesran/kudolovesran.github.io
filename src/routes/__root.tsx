@@ -9,6 +9,8 @@ import { useEffect } from 'react'
 import { resumeQueryOptions } from '../api/resume'
 import { CommandPalette } from '../components/CommandPalette'
 import { SiteNav } from '../components/SiteNav'
+import { ClickSpark } from '../components/bits/click-spark'
+import { Button } from '../components/ui/button'
 import { initTheme } from '../lib/theme'
 import type { RouterContext } from '../router'
 
@@ -47,6 +49,7 @@ function RootLayout() {
       </main>
       <SiteFooter />
       <CommandPalette />
+      <ClickSpark />
     </div>
   )
 }
@@ -85,9 +88,9 @@ function NotFound() {
         <p className="mt-2 text-sm text-ink-2">
           可能是链接写错了，或者这块内容还没写。
         </p>
-        <Link to="/" className="btn btn-brand mt-6">
-          回到简历
-        </Link>
+        <Button asChild className="mt-6">
+          <Link to="/">回到简历</Link>
+        </Button>
       </div>
     </div>
   )

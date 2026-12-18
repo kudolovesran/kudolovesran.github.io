@@ -9,6 +9,8 @@ import {
   PrinterIcon,
 } from './Icons'
 import { PhoneReveal } from './PhoneReveal'
+import { Button } from './ui/button'
+import { DotPattern } from './magic/dot-pattern'
 
 type HeroProps = {
   profile: Profile
@@ -18,7 +20,7 @@ export function Hero({ profile }: HeroProps) {
   return (
     <section className="relative overflow-hidden border-b border-line">
       <div className="aurora" aria-hidden />
-      <div className="dotgrid" aria-hidden />
+      <DotPattern className="dot-mask text-ink-3/35" width={24} height={24} />
 
       <div className="relative mx-auto grid max-w-[1152px] items-center gap-12 px-5 pt-14 pb-12 sm:px-6 md:grid-cols-[minmax(0,1fr)_17rem] md:pt-20 md:pb-16">
         <div>
@@ -55,28 +57,25 @@ export function Hero({ profile }: HeroProps) {
             className="rise no-print mt-7 flex flex-wrap items-center gap-2.5"
             style={{ animationDelay: '190ms' }}
           >
-            <Link to="/experience" className="btn btn-brand">
-              查看经历
-              <ArrowRightIcon className="size-4" />
-            </Link>
-            <Link
-              to="/print"
-              search={{ auto: true }}
-              className="btn btn-ghost"
-            >
-              <PrinterIcon className="size-4" />
-              下载 PDF
-            </Link>
+            <Button asChild>
+              <Link to="/experience">
+                查看经历
+                <ArrowRightIcon className="size-4" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/print" search={{ auto: true }}>
+                <PrinterIcon className="size-4" />
+                下载 PDF
+              </Link>
+            </Button>
             {profile.website && (
-              <a
-                href={profile.website}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-ghost"
-              >
-                <GlobeIcon className="size-4" />
-                {profile.websiteLabel}
-              </a>
+              <Button asChild variant="outline">
+                <a href={profile.website} target="_blank" rel="noreferrer">
+                  <GlobeIcon className="size-4" />
+                  {profile.websiteLabel}
+                </a>
+              </Button>
             )}
           </div>
 

@@ -11,6 +11,7 @@ import {
   SkillsGrid,
 } from '../components/HomeSections'
 import { ArrowLeftIcon, PrinterIcon } from '../components/Icons'
+import { Button } from '../components/ui/button'
 
 type PrintSearch = {
   auto?: boolean
@@ -50,14 +51,16 @@ function PrintPage() {
           <p className="text-[12px] text-ink-3">A4 版式，会自动隐藏导航与配色</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Link to="/" className="btn btn-ghost">
-            <ArrowLeftIcon className="size-4" />
-            返回简历
-          </Link>
-          <button type="button" onClick={() => window.print()} className="btn btn-brand">
+          <Button asChild variant="outline">
+            <Link to="/">
+              <ArrowLeftIcon className="size-4" />
+              返回简历
+            </Link>
+          </Button>
+          <Button type="button" onClick={() => window.print()}>
             <PrinterIcon className="size-4" />
             打印 / 保存为 PDF
-          </button>
+          </Button>
         </div>
       </div>
 

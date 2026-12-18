@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRightIcon } from './Icons'
+import { Card } from './ui/card'
 
 const STEPS = [
   {
@@ -49,21 +50,23 @@ export function WorkflowShowcase() {
 
       <ol className="mt-5 grid gap-3 lg:grid-cols-4">
         {STEPS.map((step) => (
-          <li key={step.id} className="card flex flex-col p-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] tracking-wider text-ink-3">
-                {step.id}
-              </span>
-              <span className="chip">{step.tool}</span>
-            </div>
+          <li key={step.id} className="min-w-0">
+            <Card className="flex h-full flex-col p-4">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] tracking-wider text-ink-3">
+                  {step.id}
+                </span>
+                <span className="chip">{step.tool}</span>
+              </div>
 
-            <h4 className="mt-3 text-sm font-semibold tracking-tight">{step.title}</h4>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-2">{step.desc}</p>
+              <h4 className="mt-3 text-sm font-semibold tracking-tight">{step.title}</h4>
+              <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-2">{step.desc}</p>
 
-            <div className="mt-auto flex items-center gap-1.5 border-t border-line pt-2.5 font-mono text-[10px] text-ink-3">
-              <ArrowRightIcon className="size-3 shrink-0 text-brand" />
-              {step.output}
-            </div>
+              <div className="mt-auto flex items-center gap-1.5 border-t border-line pt-2.5 font-mono text-[10px] text-ink-3">
+                <ArrowRightIcon className="size-3 shrink-0 text-brand" />
+                {step.output}
+              </div>
+            </Card>
           </li>
         ))}
       </ol>

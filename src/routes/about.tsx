@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { resumeQueryOptions } from '../api/resume'
 import { AboutBody } from '../components/HomeSections'
 import { PageShell } from '../components/PageShell'
+import { BlurFade } from '../components/magic/blur-fade'
 import { findPage } from '../lib/pages'
 
 const page = findPage('about')!
@@ -22,7 +23,9 @@ function AboutPage() {
 
   return (
     <PageShell page={page}>
-      <AboutBody profile={data.profile} />
+      <BlurFade>
+        <AboutBody profile={data.profile} />
+      </BlurFade>
     </PageShell>
   )
 }

@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { resumeQueryOptions } from '../api/resume'
 import { PageShell } from '../components/PageShell'
+import { BlurFade } from '../components/magic/blur-fade'
 import { ExperienceList } from '../components/HomeSections'
 import { findPage } from '../lib/pages'
 
@@ -22,7 +23,9 @@ function ExperiencePage() {
 
   return (
     <PageShell page={page}>
-      <ExperienceList items={data.experience} />
+      <BlurFade>
+        <ExperienceList items={data.experience} />
+      </BlurFade>
     </PageShell>
   )
 }
