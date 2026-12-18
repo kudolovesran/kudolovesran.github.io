@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: 'MiSans';
-  src: url('/fonts/MiSans-subset.woff2') format('woff2');
+  src: url('/fonts/MiSans-subset.woff2?v=2') format('woff2');
   font-weight: 150 700;
   font-style: normal;
   font-display: swap;
@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: 'Smiley Sans';
-  src: url('/fonts/SmileySans-subset.woff2') format('woff2');
+  src: url('/fonts/SmileySans-subset.woff2?v=2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -921,6 +921,62 @@ body {
   background-attachment: fixed;
 }
 
+/* 子页：网格与渐变从顶部铺开，向下融进黑色背景；主页沿用上面的原始背景 */
+body:not(:has(.landing)) {
+  background-image: none;
+}
+
+.site-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--c-bg);
+  background-image:
+    radial-gradient(
+      74% 52% at 8% -6%,
+      color-mix(in oklab, #7c3aed 44%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      62% 48% at 94% -4%,
+      color-mix(in oklab, var(--c-brand) 38%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      50% 42% at 104% 56%,
+      color-mix(in oklab, #ec4899 16%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      62% 48% at 38% 112%,
+      color-mix(in oklab, #22d3ee 13%, transparent),
+      transparent 74%
+    );
+}
+
+.site-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--c-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--c-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 100% 84% at 50% -12%,
+    #000 12%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 92%
+  );
+  mask-image: radial-gradient(
+    ellipse 100% 84% at 50% -12%,
+    #000 12%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 92%
+  );
+}
+
 /* 名字不再用渐变动画，回到纯黑大字 */
 .hero-name {
   background: none;
@@ -1118,7 +1174,6 @@ html:has(.landing) {
   --landing-bg: #08080b;
   --landing-fg: #f4f4f5;
   min-height: 100dvh;
-  background: var(--landing-bg);
   color: var(--landing-fg);
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
@@ -1152,29 +1207,16 @@ html:has(.landing) {
   position: absolute;
   top: -240px;
   right: -160px;
-  width: 640px;
-  height: 640px;
+  width: 520px;
+  height: 520px;
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(255, 107, 44, 0.18),
-    rgba(167, 139, 250, 0.1) 45%,
+    rgba(255, 107, 44, 0.12),
+    rgba(167, 139, 250, 0.08) 45%,
     transparent 68%
   );
   filter: blur(30px);
-}
-
-.landing-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(
-    ellipse 72% 62% at 50% 28%,
-    #000 18%,
-    transparent 76%
-  );
-  pointer-events: none;
 }
 
 .workflow-card {
@@ -1278,6 +1320,10 @@ html:has(.landing) {
 
   .aurora,
   .dotgrid {
+    display: none !important;
+  }
+
+  .site-backdrop {
     display: none !important;
   }
 

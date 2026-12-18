@@ -40,9 +40,13 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function RootLayout() {
   useEffect(() => initTheme(), [])
 
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const isLanding = pathname === '/'
+
   return (
     <div className="relative flex min-h-dvh flex-col">
       <HeadContent />
+      {!isLanding && <div aria-hidden className="site-backdrop" />}
       <ScrollToTop />
       <SiteNav />
       <main className="flex-1 pt-16">
