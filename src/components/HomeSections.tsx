@@ -14,25 +14,43 @@ import { ShineButton } from './ui/shine-button'
 
 export function AboutBody({ profile }: { profile: Profile }) {
   return (
-    <div className="grid gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-      <div className="space-y-3 text-[15px] leading-relaxed text-ink-2">
-        {profile.summary.map((paragraph) => (
-          <p key={paragraph.slice(0, 12)}>{paragraph}</p>
-        ))}
+    <div className="space-y-8">
+      <div className="grid gap-6 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <div className="space-y-3 text-[15px] leading-relaxed text-ink-2">
+          {profile.summary.map((paragraph) => (
+            <p key={paragraph.slice(0, 12)}>{paragraph}</p>
+          ))}
+        </div>
+
+        <Card asChild className="divide-y divide-line overflow-hidden self-start text-sm">
+          <dl>
+            {profile.facts.map((fact) => (
+              <div key={fact.label} className="flex gap-3 px-4 py-3">
+                <dt className="w-12 shrink-0 font-mono text-[11px] text-ink-3">
+                  {fact.label}
+                </dt>
+                <dd className="text-ink-2">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Card>
       </div>
 
-      <Card asChild className="divide-y divide-line overflow-hidden text-sm">
-        <dl>
-          {profile.facts.map((fact) => (
-            <div key={fact.label} className="flex gap-3 px-4 py-3">
-              <dt className="w-12 shrink-0 font-mono text-[11px] text-ink-3">
-                {fact.label}
-              </dt>
-              <dd className="text-ink-2">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </Card>
+      <div className="grid gap-4 md:grid-cols-3">
+        {profile.traits.map((trait, index) => (
+          <div
+            key={trait.title}
+            className="trait-card rounded-2xl border border-line bg-card/50 p-6"
+          >
+            <p className="font-mono text-[10px] tracking-[0.18em] text-[#ff8a5c] uppercase">
+              0{index + 1} / {trait.title}
+            </p>
+            <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
+              {trait.text}
+            </p>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

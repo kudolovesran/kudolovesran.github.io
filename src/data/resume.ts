@@ -18,6 +18,8 @@ export type Profile = {
   heroImageFit: 'cover' | 'contain'
   summary: string[]
   facts: { label: string; value: string }[]
+  /** 关于页底部的三段自我评价（原主页「关于」区块） */
+  traits: { title: string; text: string }[]
 }
 
 export type Highlight = {
@@ -96,13 +98,26 @@ export const resume: Resume = {
     summary: [
       '商务英语本科，英语专四 81 分、CET-6 586 分，能无障碍处理英文邮件与跨文化沟通，也掌握入门级日语、韩语和粤语。',
       '一年半差旅与外贸一线经验，走完了从询盘、报价、跟单到售后的完整链路。习惯把重复动作整理成模板和 SOP，让下一个人不用从头问一遍。',
-      '乐观开朗，擅于接受新生事物；灵活变通，头脑冷静，抗压能力强，擅长处置突发事件和统筹协商。',
     ],
     facts: [
-      { label: '坐标', value: '福建 · 厦门（可远程）' },
+      { label: '坐标', value: '福建 · 厦门' },
       { label: '年龄', value: '24 岁' },
-      { label: '关注', value: '流程梳理 / 客户跟进 / 跨文化沟通' },
-      { label: '最近', value: '在整理询盘与报价模板' },
+      { label: '学历', value: '商务英语 · 本科' },
+      { label: '英语', value: '专四 81 / CET-6 586' },
+    ],
+    traits: [
+      {
+        title: '稳定',
+        text: '灵活变通，头脑冷静，抗压能力强，擅长处置突发事件和统筹协商。',
+      },
+      {
+        title: '好学',
+        text: '乐观开朗，擅于接受新生事物，具备创新思维，持续学习践行者。',
+      },
+      {
+        title: '敏锐',
+        text: '国内主流社媒平台活跃用户，对新潮话题、热点事件保有高敏感度。',
+      },
     ],
   },
 
