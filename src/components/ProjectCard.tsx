@@ -6,7 +6,7 @@ import { Card } from './ui/card'
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <Card asChild className="card-hover group overflow-hidden">
+    <Card asChild className="glass-card card-hover group overflow-hidden">
       <Link
         to="/work/$slug"
         params={{ slug: project.slug }}

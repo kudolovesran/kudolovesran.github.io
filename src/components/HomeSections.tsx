@@ -146,7 +146,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
               </span>
             </span>
 
-            <article className="exp-card relative overflow-hidden rounded-2xl border border-line bg-card/60 p-2.5">
+            <article className="exp-card glass-card relative overflow-hidden rounded-2xl border p-2.5">
               <div
                 className={cn(
                   'exp-cover relative flex h-32 flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br p-5 sm:h-36 sm:p-6',

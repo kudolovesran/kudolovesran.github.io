@@ -16,7 +16,11 @@ const isMac =
 export function SiteNav() {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const [menuOpen, setMenuOpen] = useState(false)
-  const [marker, setMarker] = useState<{ left: number; width: number } | null>(null)
+  const [marker, setMarker] = useState<{
+    left: number
+    width: number
+    top: number
+  } | null>(null)
   const navRef = useRef<HTMLElement>(null)
   const active = findPageByPath(pathname)?.id ?? null
 
@@ -37,7 +41,11 @@ export function SiteNav() {
     }
 
     const sync = () => {
-      setMarker({ left: link.offsetLeft, width: link.offsetWidth })
+      setMarker({
+        left: link.offsetLeft + 14,
+        width: Math.max(link.offsetWidth - 28, 8),
+        top: link.offsetTop + link.offsetHeight - 2,
+      })
     }
 
     sync()
@@ -66,7 +74,7 @@ export function SiteNav() {
 
           <nav
             ref={navRef}
-            className="relative hidden items-center gap-6 md:flex"
+            className="glass-panel relative hidden items-center gap-0.5 rounded-full px-2 py-1 md:flex"
             aria-label="页面导航"
           >
             {PAGES.map((page) => {
@@ -78,7 +86,7 @@ export function SiteNav() {
                   data-nav-id={page.id}
                   aria-current={on ? 'page' : undefined}
                   className={cn(
-                    'group relative py-2 font-mono text-[12px] tracking-[0.12em] uppercase transition-colors duration-200',
+                    'group relative rounded-full px-3.5 py-1.5 font-mono text-[12px] tracking-[0.12em] uppercase transition-colors duration-200',
                     on ? 'text-white' : 'text-white/45 hover:text-white',
                   )}
                 >
@@ -86,8 +94,8 @@ export function SiteNav() {
                   <span
                     aria-hidden
                     className={cn(
-                      'absolute -bottom-0.5 left-0 h-px w-full origin-left bg-white/60 transition-transform duration-300',
-                      on ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100',
+                      'absolute inset-x-3.5 bottom-0.5 h-px origin-left bg-white/50 transition-transform duration-300',
+                      on ? 'scale-x-0' : 'scale-x-0 group-hover:scale-x-100',
                     )}
                   />
                 </Link>
@@ -97,8 +105,8 @@ export function SiteNav() {
             {marker && (
               <span
                 aria-hidden
-                className="nav-marker pointer-events-none absolute -bottom-0.5 h-[2px] bg-[#ff6b2c]"
-                style={{ left: marker.left, width: marker.width }}
+                className="nav-marker pointer-events-none absolute h-[2px] bg-[#ff6b2c]"
+                style={{ left: marker.left, width: marker.width, top: marker.top }}
               />
             )}
           </nav>
