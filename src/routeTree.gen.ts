@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EducationRouteImport } from './routes/education'
 import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as MotionLabRouteImport } from './routes/motion-lab'
 import { Route as PrintRouteImport } from './routes/print'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
@@ -43,6 +44,11 @@ const EducationRoute = EducationRouteImport.update({
 const ExperienceRoute = ExperienceRouteImport.update({
   id: '/experience',
   path: '/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MotionLabRoute = MotionLabRouteImport.update({
+  id: '/motion-lab',
+  path: '/motion-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrintRoute = PrintRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
+  '/motion-lab': typeof MotionLabRoute
   '/print': typeof PrintRoute
   '/skills': typeof SkillsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
+  '/motion-lab': typeof MotionLabRoute
   '/print': typeof PrintRoute
   '/skills': typeof SkillsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
+  '/motion-lab': typeof MotionLabRoute
   '/print': typeof PrintRoute
   '/skills': typeof SkillsRoute
   '/projects/$slug': typeof ProjectsSlugRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/education'
     | '/experience'
+    | '/motion-lab'
     | '/print'
     | '/skills'
     | '/projects/$slug'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/education'
     | '/experience'
+    | '/motion-lab'
     | '/print'
     | '/skills'
     | '/projects/$slug'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/education'
     | '/experience'
+    | '/motion-lab'
     | '/print'
     | '/skills'
     | '/projects/$slug'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EducationRoute: typeof EducationRoute
   ExperienceRoute: typeof ExperienceRoute
+  MotionLabRoute: typeof MotionLabRoute
   PrintRoute: typeof PrintRoute
   SkillsRoute: typeof SkillsRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
@@ -195,6 +208,13 @@ declare module '@tanstack/react-router' {
       path: '/experience'
       fullPath: '/experience'
       preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/motion-lab': {
+      id: '/motion-lab'
+      path: '/motion-lab'
+      fullPath: '/motion-lab'
+      preLoaderRoute: typeof MotionLabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/print': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EducationRoute: EducationRoute,
   ExperienceRoute: ExperienceRoute,
+  MotionLabRoute: MotionLabRoute,
   PrintRoute: PrintRoute,
   SkillsRoute: SkillsRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,

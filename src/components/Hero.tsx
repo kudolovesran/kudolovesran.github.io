@@ -20,7 +20,7 @@ const FOCUS = ['AI 工作流维护', '流程自动化', '客户体验']
 
 export function Hero({ profile }: HeroProps) {
   const [imageOk, setImageOk] = useState(true)
-  const rawImage = profile.heroImage.trim()
+  const rawImage = (profile.heroImage ?? '').trim()
   const imageSrc = rawImage
     ? /^(https?:)?\/\//.test(rawImage) || rawImage.startsWith('data:')
       ? rawImage

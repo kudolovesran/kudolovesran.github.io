@@ -904,6 +904,153 @@ body {
   }
 }
 
+/* ---------- Motion 风格落地页 ---------- */
+
+body:has(.landing) {
+  background: #08080b;
+}
+
+html:has(.landing) {
+  scroll-behavior: smooth;
+}
+
+.landing {
+  --landing-bg: #08080b;
+  --landing-fg: #f4f4f5;
+  min-height: 100dvh;
+  background: var(--landing-bg);
+  color: var(--landing-fg);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+.landing ::selection {
+  background: rgba(255, 107, 44, 0.35);
+  color: #ffffff;
+}
+
+.landing-gradient-text {
+  background-image: linear-gradient(
+    100deg,
+    #ff8a5c 0%,
+    #ffb36b 30%,
+    #a78bfa 65%,
+    #22d3ee 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing-hero::before {
+  content: '';
+  position: absolute;
+  top: -240px;
+  right: -160px;
+  width: 640px;
+  height: 640px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 107, 44, 0.18),
+    rgba(167, 139, 250, 0.1) 45%,
+    transparent 68%
+  );
+  filter: blur(30px);
+}
+
+.landing-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(
+    ellipse 72% 62% at 50% 28%,
+    #000 18%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+.workflow-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.075),
+    rgba(255, 255, 255, 0.03)
+  );
+  box-shadow:
+    0 40px 90px -46px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.landing-float {
+  position: absolute;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  background: rgba(11, 11, 16, 0.78);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.landing-marquee {
+  animation: landing-marquee 38s linear infinite;
+}
+
+.landing-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes landing-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.landing-contact {
+  background:
+    radial-gradient(
+      120% 140% at 0% 0%,
+      rgba(255, 107, 44, 0.16),
+      transparent 55%
+    ),
+    radial-gradient(
+      100% 120% at 100% 100%,
+      rgba(34, 211, 238, 0.1),
+      transparent 55%
+    ),
+    rgba(255, 255, 255, 0.035);
+}
+
+.landing-contact-glow {
+  background: radial-gradient(
+    60% 80% at 80% 20%,
+    rgba(167, 139, 250, 0.16),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.landing) {
+    scroll-behavior: auto;
+  }
+
+  .landing-marquee {
+    animation: none;
+  }
+
+  .landing .animate-pulse {
+    animation: none;
+  }
+}
+
 /* ---------- 打印：一页干净的 A4 简历 ---------- */
 
 @media print {

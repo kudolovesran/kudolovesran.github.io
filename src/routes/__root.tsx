@@ -17,16 +17,16 @@ export const Route = createRootRouteWithContext<RouterContext>()({
   loader: ({ context }) => context.queryClient.ensureQueryData(resumeQueryOptions),
   head: () => ({
     meta: [
-      { title: '祁婧 · AI 工作流维护' },
+      { title: '祁婧 · 工作流维护' },
       {
         name: 'description',
         content:
-          '祁婧，商务英语本科。一年半外贸与差旅业务经验，熟悉询盘、报价、跟单与售后流程，正在转向 AI 工作流维护。',
+          '祁婧，商务英语本科，一年半差旅与外贸一线经验。意向岗位：工作流维护。',
       },
-      { property: 'og:title', content: '祁婧 · AI 工作流维护' },
+      { property: 'og:title', content: '祁婧 · 工作流维护' },
       {
         property: 'og:description',
-        content: '把重复的环节，做成可复用的流程。',
+        content: '把重复的事，做成稳定的流程。',
       },
       { property: 'og:type', content: 'profile' },
     ],
@@ -37,18 +37,26 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 function RootLayout() {
   useEffect(() => initTheme(), [])
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const isLanding = pathname === '/'
 
   return (
-    <div className="relative flex min-h-dvh flex-col">
+    <>
       <HeadContent />
       <ScrollToTop />
-      <SiteNav />
-      <main className="flex-1 pt-16">
+      {isLanding ? (
         <Outlet />
-      </main>
-      <SiteFooter />
-      <CommandPalette />
-    </div>
+      ) : (
+        <div className="relative flex min-h-dvh flex-col">
+          <SiteNav />
+          <main className="flex-1 pt-16">
+            <Outlet />
+          </main>
+          <SiteFooter />
+          <CommandPalette />
+        </div>
+      )}
+    </>
   )
 }
 
