@@ -79,13 +79,14 @@ export function ExperienceList({ items }: { items: Experience[] }) {
   const [progress, setProgress] = useState(0)
   const [reached, setReached] = useState(-1)
   const [glassPreload, setGlassPreload] = useState(false)
-  const [glassHovered, setGlassHovered] = useState(false)
+  const [glassHovered, setGlassHovered] = useState<number | null>(null)
+  const [glassRevision, setGlassRevision] = useState(0)
 
-  // 只给第一张卡准备折射：页面空闲后截一张视口纹理，悬停时直接绘制
+  // 页面空闲后截一张视口纹理；四张卡共享，悬停哪张画哪张
   const { snapshot: glassSnapshot } = useStageSnapshot(
     undefined,
-    glassPreload || glassHovered,
-    0,
+    glassPreload || glassHovered !== null,
+    glassRevision,
     'viewport',
   )
 
@@ -93,6 +94,13 @@ export function ExperienceList({ items }: { items: Experience[] }) {
     const timer = window.setTimeout(() => setGlassPreload(true), 2400)
     return () => window.clearTimeout(timer)
   }, [])
+
+  const handleGlassEnter = (index: number) => {
+    setGlassHovered(index)
+    if (glassSnapshot && glassSnapshot.scrollY !== window.scrollY) {
+      setGlassRevision((value) => value + 1)
+    }
+  }
 
   // 时间轴跟着滚动生长：经过的节点依次点亮
   useEffect(() => {
@@ -175,12 +183,9 @@ export function ExperienceList({ items }: { items: Experience[] }) {
 
             <article
               className="exp-card relative"
-              data-glass-ignore={index === 0 ? '' : undefined}
-              data-glass-active={
-                index === 0 && glassHovered && glassSnapshot ? '' : undefined
-              }
-              onPointerEnter={index === 0 ? () => setGlassHovered(true) : undefined}
-              onPointerLeave={index === 0 ? () => setGlassHovered(false) : undefined}
+              data-glass-ignore=""
+              onPointerEnter={() => handleGlassEnter(index)}
+              onPointerLeave={() => setGlassHovered(null)}
               style={
                 {
                   '--frame-a': EXPERIENCE_FRAME_TINTS[index % 4][0],
@@ -190,20 +195,17 @@ export function ExperienceList({ items }: { items: Experience[] }) {
               }
             >
               <div className="liquid-frame">
-                {index === 0 && (
-                  <GlassRefraction
-                    snapshot={glassSnapshot}
-                    viewport
-                    radius={20}
-                    blur={7}
-                    edgeStrength={22}
-                    rimStrength={9}
-                    darken={0.32}
-                    exposure={1.35}
-                    enabled={glassHovered}
-                    className="absolute inset-0 z-0"
-                  />
-                )}
+                <GlassRefraction
+                  snapshot={glassSnapshot}
+                  viewport
+                  radius={20}
+                  blur={7}
+                  edgeStrength={20}
+                  rimStrength={8}
+                  darken={0.42}
+                  enabled={glassHovered === index}
+                  className="absolute inset-0 z-0"
+                />
                 <div className="liquid-frame-inner">
                   <div
                     className={cn(
@@ -239,7 +241,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                       <span className="font-mono text-[11px] text-ink-3">{item.location}</span>
                     </p>
 
-                    <ul className="mt-4 divide-y divide-dashed divide-line">
+                    <ul className="mt-4">
                       {item.highlights.map((highlight) => (
                         <li
                           key={highlight}

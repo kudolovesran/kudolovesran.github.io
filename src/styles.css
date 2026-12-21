@@ -691,18 +691,6 @@
   transition-duration: 0.12s;
 }
 
-/* 第一张卡悬停折射时，面板让出更多透明度，让折射纹理透上来 */
-.exp-card[data-glass-active] .liquid-frame-inner {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.05),
-      rgba(255, 255, 255, 0.012) 48%,
-      rgba(255, 255, 255, 0.03)
-    ),
-    rgba(8, 8, 12, 0.3);
-}
-
 .exp-cover {
   background-size: 170% 170%;
   background-position: 0% 50%;

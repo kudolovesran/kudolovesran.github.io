@@ -6,6 +6,7 @@ type Snapshot = {
   width: number
   height: number
   captureMs: number
+  scrollY: number
 }
 
 /** 用 html2canvas 把舞台区域（或整个视口）拍成一张纹理，供玻璃实例共享 */
@@ -28,6 +29,7 @@ export function useStageSnapshot(
     let resizeTimer = 0
     const run = async () => {
       setCapturing(true)
+      setSnapshot(null)
       const started = performance.now()
       try {
         await document.fonts.ready
@@ -59,6 +61,7 @@ export function useStageSnapshot(
           width: mode === 'viewport' ? window.innerWidth : Math.round(stageRect?.width ?? 0),
           height: mode === 'viewport' ? window.innerHeight : Math.round(stageRect?.height ?? 0),
           captureMs: Math.round(performance.now() - started),
+          scrollY: mode === 'viewport' ? window.scrollY : 0,
         })
         setError(null)
         setError(null)
