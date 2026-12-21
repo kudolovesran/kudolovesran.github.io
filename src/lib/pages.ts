@@ -46,7 +46,7 @@ export const PAGES: PageMeta[] = [
     label: '专长',
     en: 'Skills',
     no: '04',
-    blurb: '语言能力、办公工具与工作方式，按上手程度排列。',
+    blurb: '语言能直接对接客户，工具都是日常在用，工作方式偏流程化、可交接。',
   },
   {
     id: 'education',
