@@ -44,9 +44,9 @@ export function AboutBody({ profile }: { profile: Profile }) {
         {profile.traits.map((trait, index) => (
           <div
             key={trait.title}
-            className="trait-card rounded-2xl border border-line bg-card/50 p-6"
+            className="trait-card glass-panel relative overflow-hidden rounded-2xl p-6"
           >
-            <p className="font-mono text-[10px] tracking-[0.18em] text-[#ff8a5c] uppercase">
+            <p className="trait-label font-mono text-[10px] tracking-[0.18em] text-[#ff8a5c] uppercase">
               0{index + 1} / {trait.title}
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-ink-2">

@@ -24,8 +24,7 @@
             (stored === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches)
           document.documentElement.classList.toggle('dark', dark)
           document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
-          const accent = localStorage.getItem('resume-accent')
-          if (accent) document.documentElement.dataset.accent = accent
+          document.documentElement.dataset.accent = 'violet'
         } catch {
           /* ignore */
         }

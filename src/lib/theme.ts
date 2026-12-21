@@ -30,7 +30,6 @@ export const ACCENTS: AccentPreset[] = [
 ]
 
 const MODE_KEY = 'resume-theme'
-const ACCENT_KEY = 'resume-accent'
 
 function readTheme(): Theme {
   if (typeof localStorage === 'undefined') return 'auto'
@@ -38,14 +37,8 @@ function readTheme(): Theme {
   return value === 'light' || value === 'dark' || value === 'auto' ? value : 'auto'
 }
 
-function isAccent(value: string | null): value is Accent {
-  return ACCENTS.some((item) => item.id === value)
-}
-
 function readAccent(): Accent {
-  if (typeof localStorage === 'undefined') return 'ember'
-  const value = localStorage.getItem(ACCENT_KEY)
-  return isAccent(value) ? value : 'ember'
+  return 'violet'
 }
 
 let theme: Theme = readTheme()
@@ -93,11 +86,6 @@ export function toggleTheme() {
 
 export function setAccent(next: Accent) {
   accent = next
-  try {
-    localStorage.setItem(ACCENT_KEY, next)
-  } catch {
-    // 同上
-  }
   applyTheme()
   notify()
 }

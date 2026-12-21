@@ -1270,6 +1270,72 @@ body:not(:has(.landing)) {
   pointer-events: none;
 }
 
+/* 关于页的三张自我评价卡：导航同款玻璃 + 悬停微观交互 */
+.trait-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.trait-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 26px 50px -38px rgba(0, 0, 0, 0.95),
+    0 0 40px -30px var(--c-brand);
+}
+
+.trait-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 76%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.trait-card:hover::after {
+  transform: translateX(130%);
+}
+
+.trait-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.trait-label {
+  position: relative;
+  display: inline-block;
+}
+
+.trait-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--c-brand), transparent);
+  transform: scaleX(0.28);
+  transform-origin: left;
+  opacity: 0.85;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.trait-card:hover .trait-label::after {
+  transform: scaleX(1);
+}
+
 /* 成果封面：主题色渐变 + 图纸网格 */
 .work-tone {
   color: #ffffff;
@@ -1692,6 +1758,16 @@ html:has(.landing) {
 
   .exp-keyword:hover,
   .exp-keyword:active {
+    transform: none;
+  }
+
+  .trait-card,
+  .trait-card::after,
+  .trait-label::after {
+    transition: none;
+  }
+
+  .trait-card:hover {
     transform: none;
   }
 

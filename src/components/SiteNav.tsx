@@ -6,7 +6,6 @@ import { openPalette } from '../lib/palette'
 import { findPageByPath, PAGES } from '../lib/pages'
 import { MenuIcon, SearchIcon } from './Icons'
 import { ScrollProgress } from './ScrollProgress'
-import { ThemeMenu } from './ThemeMenu'
 import { Button } from './ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from './ui/sheet'
 
@@ -124,8 +123,6 @@ export function SiteNav() {
                 {isMac ? '⌘' : 'Ctrl'} K
               </span>
             </button>
-
-            <ThemeMenu />
 
             <Button
               asChild

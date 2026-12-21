@@ -3,7 +3,6 @@ import { useNavigate } from '@tanstack/react-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { resumeQueryOptions } from '../api/resume'
 import { onOpenPalette } from '../lib/palette'
-import { useAccent, ACCENTS } from '../lib/theme'
 import { PAGES } from '../lib/pages'
 import { cn } from '../lib/cn'
 import { CheckIcon, SearchIcon } from './Icons'
@@ -25,7 +24,6 @@ export function CommandPalette() {
   const inputRef = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
   const { data } = useQuery(resumeQueryOptions)
-  const { accent, setAccent } = useAccent()
 
   const isMac =
     typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.userAgent)
@@ -120,20 +118,6 @@ export function CommandPalette() {
       })
     }
 
-    for (const item of ACCENTS) {
-      list.push({
-        id: `accent-${item.id}`,
-        group: '外观',
-        label: `配色：${item.label}`,
-        hint: item.en,
-        glyph: item.id === accent ? '●' : '○',
-        run: () => {
-          setAccent(item.id)
-          close()
-        },
-      })
-    }
-
     list.push({
       id: 'action-print',
       group: '操作',
@@ -180,7 +164,7 @@ export function CommandPalette() {
     }
 
     return list
-  }, [data, navigate, accent, close, setAccent])
+  }, [data, navigate, close])
 
   const filtered = useMemo(() => {
     const keyword = query.trim().toLowerCase()
