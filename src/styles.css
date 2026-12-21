@@ -533,90 +533,75 @@
   background: color-mix(in oklab, var(--c-brand) 70%, #a78bfa);
 }
 
-/* 时间轴节点：液态玻璃气泡，代替原来的文字方块 */
+/* 时间轴节点：薄一点的液态玻璃气泡，中心对齐虚线 */
 .experience-bubble {
   position: relative;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   background:
     radial-gradient(
-      circle at 30% 22%,
-      rgba(255, 255, 255, 0.92),
-      rgba(255, 255, 255, 0.28) 16%,
-      rgba(255, 255, 255, 0.04) 42%,
-      transparent 58%
+      circle at 32% 26%,
+      rgba(255, 255, 255, 0.85),
+      rgba(255, 255, 255, 0.22) 18%,
+      rgba(255, 255, 255, 0.03) 44%,
+      transparent 60%
     ),
     radial-gradient(
-      circle at 50% 52%,
-      rgba(14, 16, 28, 0.5) 0 16%,
-      rgba(14, 16, 28, 0.12) 44%,
-      transparent 58%
+      circle at 50% 50%,
+      rgba(18, 20, 34, 0.3) 0 16%,
+      transparent 54%
     ),
     radial-gradient(
       circle at 72% 80%,
-      rgba(124, 58, 237, 0.5),
-      transparent 58%
+      rgba(124, 58, 237, 0.32),
+      transparent 60%
     ),
-    radial-gradient(
-      circle at 50% 55%,
-      rgba(150, 200, 255, 0.22),
-      rgba(10, 10, 16, 0.4) 72%
-    );
+    rgba(120, 140, 220, 0.06);
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 4px rgba(90, 70, 200, 0.55),
-    inset 2px 0 4px rgba(120, 170, 255, 0.4),
-    inset -2px 0 4px rgba(210, 120, 255, 0.35),
-    0 5px 12px rgba(0, 0, 0, 0.5),
-    0 0 16px rgba(150, 130, 255, 0.35);
-  backdrop-filter: blur(4px) saturate(180%);
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(90, 70, 200, 0.3),
+    inset 1px 0 1px rgba(120, 170, 255, 0.2),
+    inset -1px 0 1px rgba(210, 120, 255, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.35),
+    0 0 10px rgba(150, 130, 255, 0.2);
+  backdrop-filter: blur(3px) saturate(160%);
 }
 
 .experience-bubble::before {
   content: '';
   position: absolute;
-  inset: 3px;
+  inset: 4px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.2);
-  pointer-events: none;
-}
-
-/* 外圈用不规则圆角做一点有机的玻璃边缘 */
-.experience-bubble::after {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 46% 54% 57% 43% / 47% 44% 56% 53%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 0 8px rgba(160, 140, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.12);
   pointer-events: none;
 }
 
 .experience-bubble-plus {
   position: relative;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 
 .experience-bubble-plus::before,
 .experience-bubble-plus::after {
   content: '';
   position: absolute;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.92);
   border-radius: 1px;
   box-shadow:
-    0 0 5px rgba(255, 255, 255, 0.7),
-    0 1px 2px rgba(0, 0, 0, 0.4);
+    0 0 4px rgba(255, 255, 255, 0.55),
+    0 1px 1px rgba(0, 0, 0, 0.35);
 }
 
 .experience-bubble-plus::before {
   top: 0;
   left: 50%;
-  width: 1.5px;
+  width: 1.2px;
   height: 100%;
   transform: translateX(-50%);
 }
@@ -625,7 +610,7 @@
   top: 50%;
   left: 0;
   width: 100%;
-  height: 1.5px;
+  height: 1.2px;
   transform: translateY(-50%);
 }
 
