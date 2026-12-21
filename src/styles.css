@@ -570,17 +570,17 @@
 /* 外层：5px 厚的玻璃斜边，负责高光、色散和厚度 */
 .liquid-frame {
   position: relative;
-  padding: 6px;
-  border-radius: 25px;
+  padding: 3px;
+  border-radius: 21px;
   background:
     linear-gradient(
       155deg,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.1) 9%,
-      rgba(255, 255, 255, 0.02) 30%,
-      rgba(255, 255, 255, 0.03) 55%,
-      rgba(255, 255, 255, 0.12) 82%,
-      rgba(255, 255, 255, 0.4) 100%
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0.08) 9%,
+      rgba(255, 255, 255, 0.015) 30%,
+      rgba(255, 255, 255, 0.02) 55%,
+      rgba(255, 255, 255, 0.08) 82%,
+      rgba(255, 255, 255, 0.28) 100%
     ),
     linear-gradient(
       140deg,
@@ -588,33 +588,33 @@
       color-mix(in oklab, var(--frame-b, #f472b6) 62%, transparent) 46%,
       color-mix(in oklab, var(--frame-c, #a78bfa) 58%, transparent) 100%
     ),
-    rgba(16, 16, 22, 0.68);
+    rgba(16, 16, 22, 0.42);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.5),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.7),
-    inset 1px 0 0 rgba(255, 255, 255, 0.14),
-    inset -1px 0 0 rgba(255, 255, 255, 0.14),
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 36px 80px -55px rgba(0, 0, 0, 0.95),
-    0 24px 60px -34px color-mix(in oklab, var(--frame-b, #f472b6) 60%, transparent);
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    inset 1px 0 0 rgba(255, 255, 255, 0.1),
+    inset -1px 0 0 rgba(255, 255, 255, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 30px 70px -55px rgba(0, 0, 0, 0.9),
+    0 18px 46px -34px color-mix(in oklab, var(--frame-b, #f472b6) 45%, transparent);
   transition: box-shadow 0.4s ease;
 }
 
-/* 最外圈 1.5px 的高光描边：左上最亮，右下收到这一段光谱的尾色 */
+/* 最外圈 1px 的高光描边：左上最亮，右下收到这一段光谱的尾色 */
 .liquid-frame::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
-  padding: 1.5px;
+  padding: 1px;
   border-radius: inherit;
   background: linear-gradient(
     150deg,
-    rgba(255, 255, 255, 0.82),
-    rgba(255, 255, 255, 0.12) 20%,
-    rgba(255, 255, 255, 0.02) 48%,
-    color-mix(in oklab, var(--frame-b, #f472b6) 45%, transparent) 72%,
-    color-mix(in oklab, var(--frame-c, #a78bfa) 75%, white) 100%
+    rgba(255, 255, 255, 0.66),
+    rgba(255, 255, 255, 0.1) 20%,
+    rgba(255, 255, 255, 0.015) 48%,
+    color-mix(in oklab, var(--frame-b, #f472b6) 38%, transparent) 72%,
+    color-mix(in oklab, var(--frame-c, #a78bfa) 62%, white) 100%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -629,33 +629,80 @@
 
 .exp-card:hover .liquid-frame {
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.65),
-    inset 0 -1px 1px rgba(0, 0, 0, 0.7),
-    inset 1px 0 0 rgba(255, 255, 255, 0.2),
-    inset -1px 0 0 rgba(255, 255, 255, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 44px 90px -55px rgba(0, 0, 0, 0.95),
-    0 28px 70px -34px color-mix(in oklab, var(--frame-a, #a855f7) 65%, transparent);
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset -1px 0 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 36px 80px -55px rgba(0, 0, 0, 0.9),
+    0 22px 56px -32px color-mix(in oklab, var(--frame-b, #f472b6) 55%, transparent);
 }
 
 /* 内层：真正的磨砂玻璃面，透出背后的网格与渐变 */
 .liquid-frame-inner {
   position: relative;
   overflow: hidden;
-  padding: 5px;
-  border-radius: 19px;
+  padding: 3px;
+  border-radius: 18px;
   background:
     linear-gradient(
       160deg,
-      rgba(255, 255, 255, 0.06),
-      rgba(255, 255, 255, 0.012) 46%,
-      rgba(255, 255, 255, 0.04)
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.01) 46%,
+      rgba(255, 255, 255, 0.035)
     ),
-    rgba(11, 11, 16, 0.78);
+    rgba(11, 11, 16, 0.74);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(22px) saturate(150%);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(26px) saturate(155%);
+}
+
+/* 关键词小胶囊：悬停时轻抬 + 玻璃高光扫过 */
+.exp-keyword {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.32s ease,
+    background-color 0.32s ease,
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.exp-keyword::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    110deg,
+    transparent 22%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 78%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.exp-keyword:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: color-mix(in oklab, var(--c-brand) 42%, rgba(255, 255, 255, 0.28));
+  background-color: color-mix(in oklab, var(--c-brand) 16%, rgba(255, 255, 255, 0.08));
+  color: var(--c-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 6px 14px -10px var(--c-brand-glow);
+}
+
+.exp-keyword:hover::after {
+  transform: translateX(130%);
+}
+
+.exp-keyword:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.12s;
 }
 
 .exp-cover {
@@ -1649,6 +1696,16 @@ html:has(.landing) {
   }
 
   .exp-card:hover {
+    transform: none;
+  }
+
+  .exp-keyword,
+  .exp-keyword::after {
+    transition: none;
+  }
+
+  .exp-keyword:hover,
+  .exp-keyword:active {
     transform: none;
   }
 

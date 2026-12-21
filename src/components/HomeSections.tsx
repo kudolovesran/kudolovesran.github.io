@@ -168,7 +168,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                 <div className="liquid-frame-inner">
                   <div
                     className={cn(
-                      'exp-cover relative flex h-32 flex-col justify-between overflow-hidden rounded-[14px] bg-gradient-to-br p-5 sm:h-36 sm:p-6',
+                      'exp-cover relative flex h-32 flex-col justify-between overflow-hidden rounded-[15px] bg-gradient-to-br p-5 sm:h-36 sm:p-6',
                       EXPERIENCE_COVERS[index % EXPERIENCE_COVERS.length],
                     )}
                   >
@@ -217,7 +217,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
 
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {item.keywords.map((keyword) => (
-                        <Badge key={keyword} variant="chip">
+                        <Badge key={keyword} variant="chip" className="exp-keyword">
                           {keyword}
                         </Badge>
                       ))}
