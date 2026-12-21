@@ -8,11 +8,12 @@ type Snapshot = {
   captureMs: number
 }
 
-/** 用 html2canvas 把舞台区域拍成一张纹理，供所有玻璃实例共享 */
+/** 用 html2canvas 把舞台区域（或整个视口）拍成一张纹理，供玻璃实例共享 */
 export function useStageSnapshot(
-  stageRef: RefObject<HTMLElement | null>,
+  stageRef: RefObject<HTMLElement | null> | undefined,
   enabled: boolean,
   revision: number,
+  mode: 'stage' | 'viewport' = 'stage',
 ) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -20,8 +21,8 @@ export function useStageSnapshot(
 
   useEffect(() => {
     if (!enabled) return
-    const stage = stageRef.current
-    if (!stage) return
+    const stage = stageRef?.current
+    if (mode === 'stage' && !stage) return
 
     let cancelled = false
     let resizeTimer = 0
@@ -31,12 +32,23 @@ export function useStageSnapshot(
       try {
         await document.fonts.ready
         const { default: html2canvas } = await import('html2canvas-pro')
-        const stageRect = stage.getBoundingClientRect()
-        const shot = await html2canvas(stage, {
+        const stageRect = stage?.getBoundingClientRect()
+        const target = mode === 'viewport' ? document.body : (stage as HTMLElement)
+        const shot = await html2canvas(target, {
           backgroundColor: null,
-          scale: 1,
+          scale: mode === 'viewport' ? 0.8 : 1,
           logging: false,
           useCORS: true,
+          ...(mode === 'viewport'
+            ? {
+                x: window.scrollX,
+                y: window.scrollY,
+                width: window.innerWidth,
+                height: window.innerHeight,
+                windowWidth: document.documentElement.clientWidth,
+                windowHeight: document.documentElement.clientHeight,
+              }
+            : {}),
           ignoreElements: (element) =>
             element instanceof HTMLElement &&
             element.hasAttribute('data-glass-ignore'),
@@ -44,10 +56,11 @@ export function useStageSnapshot(
         if (cancelled) return
         setSnapshot({
           canvas: shot,
-          width: Math.round(stageRect.width),
-          height: Math.round(stageRect.height),
+          width: mode === 'viewport' ? window.innerWidth : Math.round(stageRect?.width ?? 0),
+          height: mode === 'viewport' ? window.innerHeight : Math.round(stageRect?.height ?? 0),
           captureMs: Math.round(performance.now() - started),
         })
+        setError(null)
         setError(null)
       } catch (cause) {
         if (cancelled) return
@@ -70,7 +83,7 @@ export function useStageSnapshot(
       window.clearTimeout(resizeTimer)
       window.removeEventListener('resize', onResize)
     }
-  }, [stageRef, enabled, revision])
+  }, [stageRef, enabled, revision, mode])
 
   return { snapshot, error, capturing, clear: () => setSnapshot(null) }
 }
@@ -185,7 +198,8 @@ function createProgram(gl: WebGLRenderingContext) {
 
 type GlassRefractionProps = {
   snapshot: Snapshot | null
-  stageRef: RefObject<HTMLElement | null>
+  stageRef?: RefObject<HTMLElement | null>
+  viewport?: boolean
   radius?: number
   blur?: number
   edgeStrength?: number
@@ -201,6 +215,7 @@ type GlassRefractionProps = {
 export function GlassRefraction({
   snapshot,
   stageRef,
+  viewport = false,
   radius = 24,
   blur = 12,
   edgeStrength = 14,
@@ -217,9 +232,10 @@ export function GlassRefraction({
 
   const render = useCallback(() => {
     const host = hostRef.current
-    const stage = stageRef.current
+    const stage = stageRef?.current
     const canvas = canvasRef.current
-    if (!host || !stage || !canvas || !snapshot) return
+    if (!host || !canvas || !snapshot) return
+    if (!viewport && !stage) return
 
     const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false })
     if (!gl) {
@@ -234,7 +250,7 @@ export function GlassRefraction({
     }
 
     const hostRect = host.getBoundingClientRect()
-    const stageRect = stage.getBoundingClientRect()
+    const stageRect = stage?.getBoundingClientRect()
     const width = Math.max(1, Math.round(hostRect.width))
     const height = Math.max(1, Math.round(hostRect.height))
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -279,8 +295,8 @@ export function GlassRefraction({
     gl.uniform2f(gl.getUniformLocation(program, 'u_textureSize'), snapshot.width, snapshot.height)
     gl.uniform2f(
       gl.getUniformLocation(program, 'u_offset'),
-      hostRect.left - stageRect.left,
-      hostRect.top - stageRect.top,
+      viewport ? hostRect.left : hostRect.left - (stageRect?.left ?? 0),
+      viewport ? hostRect.top : hostRect.top - (stageRect?.top ?? 0),
     )
     gl.uniform1f(gl.getUniformLocation(program, 'u_radius'), radius)
     gl.uniform1f(gl.getUniformLocation(program, 'u_blur'), blur)
@@ -309,6 +325,7 @@ export function GlassRefraction({
     snapshot,
     stageRef,
     blur,
+    viewport,
   ])
 
   useEffect(() => {

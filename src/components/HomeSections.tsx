@@ -11,6 +11,10 @@ import { Badge } from './ui/badge'
 import { Button } from './ui/button'
 import { Card } from './ui/card'
 import { ShineButton } from './ui/shine-button'
+import {
+  GlassRefraction,
+  useStageSnapshot,
+} from './glass-lab/GlassRefraction'
 
 export function AboutBody({ profile }: { profile: Profile }) {
   return (
@@ -74,6 +78,21 @@ export function ExperienceList({ items }: { items: Experience[] }) {
   const listRef = useRef<HTMLOListElement>(null)
   const [progress, setProgress] = useState(0)
   const [reached, setReached] = useState(-1)
+  const [glassPreload, setGlassPreload] = useState(false)
+  const [glassHovered, setGlassHovered] = useState(false)
+
+  // 只给第一张卡准备折射：页面空闲后截一张视口纹理，悬停时直接绘制
+  const { snapshot: glassSnapshot } = useStageSnapshot(
+    undefined,
+    glassPreload || glassHovered,
+    0,
+    'viewport',
+  )
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setGlassPreload(true), 2400)
+    return () => window.clearTimeout(timer)
+  }, [])
 
   // 时间轴跟着滚动生长：经过的节点依次点亮
   useEffect(() => {
@@ -156,6 +175,9 @@ export function ExperienceList({ items }: { items: Experience[] }) {
 
             <article
               className="exp-card relative"
+              data-glass-ignore={index === 0 ? '' : undefined}
+              onPointerEnter={index === 0 ? () => setGlassHovered(true) : undefined}
+              onPointerLeave={index === 0 ? () => setGlassHovered(false) : undefined}
               style={
                 {
                   '--frame-a': EXPERIENCE_FRAME_TINTS[index % 4][0],
@@ -165,6 +187,19 @@ export function ExperienceList({ items }: { items: Experience[] }) {
               }
             >
               <div className="liquid-frame">
+                {index === 0 && (
+                  <GlassRefraction
+                    snapshot={glassSnapshot}
+                    viewport
+                    radius={20}
+                    blur={7}
+                    edgeStrength={18}
+                    rimStrength={8}
+                    darken={0.26}
+                    enabled={glassHovered}
+                    className="absolute inset-0 z-0"
+                  />
+                )}
                 <div className="liquid-frame-inner">
                   <div
                     className={cn(
