@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 import {
   GlassRefraction,
   useStageSnapshot,
 } from '../components/glass-lab/GlassRefraction'
+import { cn } from '../lib/cn'
 
 export const Route = createFileRoute('/glass-lab')({
   head: () => ({
@@ -51,14 +53,97 @@ function DemoCard({ compact = false }: { compact?: boolean }) {
   )
 }
 
+function GlassCardDemo({
+  mode,
+  multi,
+  snapshot,
+  stageRef,
+  capturing,
+  onFirstHover,
+  onDraw,
+}: {
+  mode: 'always' | 'hover' | 'off'
+  multi: boolean
+  snapshot: ReturnType<typeof useStageSnapshot>['snapshot']
+  stageRef: RefObject<HTMLDivElement | null>
+  capturing: boolean
+  onFirstHover: () => void
+  onDraw: (ms: number, width: number, height: number) => void
+}) {
+  const [hovered, setHovered] = useState(false)
+  const active = mode === 'always' || (mode === 'hover' && hovered)
+
+  return (
+    <div
+      className={cn(
+        'relative',
+        multi ? 'h-[240px] w-full max-w-[360px]' : 'h-[300px] w-full max-w-[560px]',
+      )}
+      onPointerEnter={() => {
+        setHovered(true)
+        onFirstHover()
+      }}
+      onPointerLeave={() => setHovered(false)}
+    >
+      <GlassRefraction
+        snapshot={snapshot}
+        stageRef={stageRef}
+        radius={22}
+        blur={7}
+        edgeStrength={20}
+        rimStrength={8}
+        darken={0.3}
+        enabled={active}
+        onDraw={onDraw}
+        className="relative h-full w-full overflow-hidden rounded-[22px]"
+      >
+        <div
+          aria-hidden
+          className={
+            active
+              ? 'absolute inset-0 rounded-[22px] ring-1 ring-white/15'
+              : 'absolute inset-0 rounded-[22px] border border-white/15 bg-white/[0.06] backdrop-blur-2xl'
+          }
+        />
+        <DemoCard compact={multi} />
+      </GlassRefraction>
+
+      {mode === 'hover' && hovered && !snapshot && (
+        <span className="pointer-events-none absolute top-3 right-3 rounded-full border border-white/20 bg-black/45 px-2.5 py-1 font-mono text-[9px] tracking-[0.16em] text-white/70 uppercase backdrop-blur">
+          {capturing ? '采样中…' : '等待采样'}
+        </span>
+      )}
+    </div>
+  )
+}
+
 function GlassLabPage() {
   const stageRef = useRef<HTMLDivElement>(null)
-  const [refraction, setRefraction] = useState(true)
+  const [mode, setMode] = useState<'always' | 'hover' | 'off'>('hover')
+  const [preload, setPreload] = useState(true)
+  const [preloadReady, setPreloadReady] = useState(false)
+  const [firstHovered, setFirstHovered] = useState(false)
   const [multi, setMulti] = useState(false)
   const [revision, setRevision] = useState(0)
   const [draw, setDraw] = useState<{ ms: number; width: number; height: number } | null>(null)
 
-  const { snapshot, error, capturing } = useStageSnapshot(stageRef, refraction, revision)
+  const wantsSnapshot =
+    mode === 'always' || (mode === 'hover' && (preloadReady || firstHovered))
+
+  const { snapshot, error, capturing, clear } = useStageSnapshot(
+    stageRef,
+    wantsSnapshot,
+    revision,
+  )
+
+  useEffect(() => {
+    if (mode !== 'hover' || !preload) {
+      setPreloadReady(false)
+      return
+    }
+    const timer = window.setTimeout(() => setPreloadReady(true), 1000)
+    return () => window.clearTimeout(timer)
+  }, [mode, preload])
 
   const handleDraw = useCallback((ms: number, width: number, height: number) => {
     setDraw({ ms, width, height })
@@ -66,6 +151,12 @@ function GlassLabPage() {
 
   const remeasure = () => {
     setRevision((value) => value + 1)
+    setDraw(null)
+  }
+
+  const clearCache = () => {
+    clear()
+    setFirstHovered(false)
     setDraw(null)
   }
 
@@ -82,20 +173,46 @@ function GlassLabPage() {
         </h1>
         <p className="mt-4 text-[14px] leading-relaxed text-white/55">
           这一页用 WebGL 采样舞台截图，在圆角边缘做位移与模糊，效果接近 dashersw/liquid-glass-js。
-          先看观感和开销，再决定要不要替换经历页的 CSS 玻璃。
+          默认是「悬停触发」：卡片平时是 CSS 玻璃，鼠标压上去才截图并变成折射透镜。
         </p>
       </header>
 
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <label className="flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[10px] tracking-[0.1em] text-white/70 uppercase">
-          <input
-            type="checkbox"
-            checked={refraction}
-            onChange={(event) => setRefraction(event.target.checked)}
-            className="size-3.5 accent-[#ff6b2c]"
-          />
-          WebGL 折射
-        </label>
+        <div className="flex rounded-full border border-white/15 bg-white/5 p-0.5">
+          {(
+            [
+              ['always', '始终'],
+              ['hover', '悬停'],
+              ['off', '关闭'],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              onClick={() => setMode(value)}
+              className={cn(
+                'rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.1em] uppercase transition',
+                mode === value
+                  ? 'bg-white/15 text-white'
+                  : 'text-white/45 hover:text-white',
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        {mode === 'hover' && (
+          <label className="flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[10px] tracking-[0.1em] text-white/70 uppercase">
+            <input
+              type="checkbox"
+              checked={preload}
+              onChange={(event) => setPreload(event.target.checked)}
+              className="size-3.5 accent-[#ff6b2c]"
+            />
+            空闲预采样
+          </label>
+        )}
 
         <button
           type="button"
@@ -112,6 +229,16 @@ function GlassLabPage() {
         >
           重新采样
         </button>
+
+        {mode === 'hover' && (
+          <button
+            type="button"
+            onClick={clearCache}
+            className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[10px] tracking-[0.1em] text-white/70 uppercase transition hover:border-white/35 hover:text-white"
+          >
+            清除缓存
+          </button>
+        )}
       </div>
 
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[10px] tracking-[0.08em] text-white/40 uppercase">
@@ -208,40 +335,30 @@ function GlassLabPage() {
           }
         >
           {Array.from({ length: cards }, (_, index) => (
-            <GlassRefraction
+            <GlassCardDemo
               key={index}
+              mode={mode}
+              multi={multi}
               snapshot={snapshot}
               stageRef={stageRef}
-              radius={22}
-              blur={7}
-              edgeStrength={20}
-              rimStrength={8}
-              darken={0.3}
-              enabled={refraction}
+              capturing={capturing}
+              onFirstHover={() => setFirstHovered(true)}
               onDraw={handleDraw}
-              className={
-                multi
-                  ? 'relative h-[240px] w-full max-w-[360px] overflow-hidden rounded-[22px]'
-                  : 'relative h-[300px] w-full max-w-[560px] overflow-hidden rounded-[22px]'
-              }
-            >
-              <div
-                aria-hidden
-                className={
-                  refraction
-                    ? 'absolute inset-0 rounded-[22px] ring-1 ring-white/15'
-                    : 'absolute inset-0 rounded-[22px] border border-white/15 bg-white/[0.06] backdrop-blur-2xl'
-                }
-              />
-              <DemoCard compact={multi} />
-            </GlassRefraction>
+            />
           ))}
         </div>
       </section>
 
-      {!refraction && (
+      {mode === 'off' && (
         <p className="mt-3 text-[12px] text-white/40">
           当前是 CSS 玻璃对照组：只用 backdrop-blur 与半透明填充，没有边缘位移。
+        </p>
+      )}
+
+      {mode === 'hover' && (
+        <p className="mt-3 text-[12px] text-white/40">
+          悬停卡片触发折射；勾选「空闲预采样」会在打开页面约 1 秒后先截好图，悬停零延迟。
+          取消勾选再点「清除缓存」，可以体验第一次悬停时的采样停顿。
         </p>
       )}
 

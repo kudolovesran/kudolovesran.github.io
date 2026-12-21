@@ -72,7 +72,7 @@ export function useStageSnapshot(
     }
   }, [stageRef, enabled, revision])
 
-  return { snapshot, error, capturing }
+  return { snapshot, error, capturing, clear: () => setSnapshot(null) }
 }
 
 const VERTEX_SHADER = `
