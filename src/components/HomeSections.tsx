@@ -176,6 +176,9 @@ export function ExperienceList({ items }: { items: Experience[] }) {
             <article
               className="exp-card relative"
               data-glass-ignore={index === 0 ? '' : undefined}
+              data-glass-active={
+                index === 0 && glassHovered && glassSnapshot ? '' : undefined
+              }
               onPointerEnter={index === 0 ? () => setGlassHovered(true) : undefined}
               onPointerLeave={index === 0 ? () => setGlassHovered(false) : undefined}
               style={
@@ -193,9 +196,10 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                     viewport
                     radius={20}
                     blur={7}
-                    edgeStrength={18}
-                    rimStrength={8}
-                    darken={0.26}
+                    edgeStrength={22}
+                    rimStrength={9}
+                    darken={0.32}
+                    exposure={1.35}
                     enabled={glassHovered}
                     className="absolute inset-0 z-0"
                   />

@@ -112,6 +112,7 @@ uniform float u_rimWidth;
 uniform float u_edgeStrength;
 uniform float u_rimStrength;
 uniform float u_darken;
+uniform float u_exposure;
 
 varying vec2 v_uv;
 
@@ -154,7 +155,8 @@ void main() {
   color /= totalWeight;
 
   vec3 glass = mix(color.rgb, vec3(0.035, 0.035, 0.05), u_darken);
-  glass += vec3(1.0) * (rimIntensity * 0.16 + edgeIntensity * 0.05);
+  glass *= u_exposure;
+  glass += vec3(1.0) * (rimIntensity * 0.24 + edgeIntensity * 0.07);
 
   float mask = 1.0 - smoothstep(-1.0, 1.0, distanceToEdge);
   gl_FragColor = vec4(glass, mask);
@@ -205,6 +207,7 @@ type GlassRefractionProps = {
   edgeStrength?: number
   rimStrength?: number
   darken?: number
+  exposure?: number
   enabled?: boolean
   onDraw?: (ms: number, width: number, height: number) => void
   className?: string
@@ -221,6 +224,7 @@ export function GlassRefraction({
   edgeStrength = 14,
   rimStrength = 6,
   darken = 0.48,
+  exposure = 1,
   enabled = true,
   onDraw,
   className,
@@ -305,6 +309,7 @@ export function GlassRefraction({
     gl.uniform1f(gl.getUniformLocation(program, 'u_edgeStrength'), edgeStrength)
     gl.uniform1f(gl.getUniformLocation(program, 'u_rimStrength'), rimStrength)
     gl.uniform1f(gl.getUniformLocation(program, 'u_darken'), darken)
+    gl.uniform1f(gl.getUniformLocation(program, 'u_exposure'), exposure)
 
     const started = performance.now()
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
@@ -319,6 +324,7 @@ export function GlassRefraction({
   }, [
     darken,
     edgeStrength,
+    exposure,
     onDraw,
     radius,
     rimStrength,
