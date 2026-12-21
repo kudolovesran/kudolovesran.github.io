@@ -530,19 +530,103 @@
 }
 
 .experience-glow {
-  background: var(--c-brand);
+  background: color-mix(in oklab, var(--c-brand) 70%, #a78bfa);
 }
 
-.experience-node {
-  border-color: color-mix(in oklab, var(--c-brand) 35%, var(--c-line));
+/* 时间轴节点：液态玻璃气泡，代替原来的文字方块 */
+.experience-bubble {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 30% 22%,
+      rgba(255, 255, 255, 0.92),
+      rgba(255, 255, 255, 0.28) 16%,
+      rgba(255, 255, 255, 0.04) 42%,
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 50% 52%,
+      rgba(14, 16, 28, 0.5) 0 16%,
+      rgba(14, 16, 28, 0.12) 44%,
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 72% 80%,
+      rgba(124, 58, 237, 0.5),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 50% 55%,
+      rgba(150, 200, 255, 0.22),
+      rgba(10, 10, 16, 0.4) 72%
+    );
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(90, 70, 200, 0.55),
+    inset 2px 0 4px rgba(120, 170, 255, 0.4),
+    inset -2px 0 4px rgba(210, 120, 255, 0.35),
+    0 5px 12px rgba(0, 0, 0, 0.5),
+    0 0 16px rgba(150, 130, 255, 0.35);
+  backdrop-filter: blur(4px) saturate(180%);
 }
 
-.experience-node-inner {
-  background-image: linear-gradient(
-    135deg,
-    var(--c-brand),
-    var(--c-brand-2)
-  );
+.experience-bubble::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+}
+
+/* 外圈用不规则圆角做一点有机的玻璃边缘 */
+.experience-bubble::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 46% 54% 57% 43% / 47% 44% 56% 53%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 8px rgba(160, 140, 255, 0.25);
+  pointer-events: none;
+}
+
+.experience-bubble-plus {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.experience-bubble-plus::before,
+.experience-bubble-plus::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 1px;
+  box-shadow:
+    0 0 5px rgba(255, 255, 255, 0.7),
+    0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.experience-bubble-plus::before {
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.experience-bubble-plus::after {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  transform: translateY(-50%);
 }
 
 .experience-title {

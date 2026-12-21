@@ -172,12 +172,12 @@ export function ExperienceList({ items }: { items: Experience[] }) {
             <span
               data-timeline-dot
               className={cn(
-                'experience-node absolute top-0 left-0 z-10 grid size-9 place-items-center rounded-full border bg-canvas shadow-sm transition-opacity duration-500',
+                'experience-node absolute top-0 left-0 z-10 grid size-9 place-items-center rounded-full transition-opacity duration-500',
                 on ? 'opacity-100' : 'opacity-40',
               )}
             >
-              <span className="experience-node-inner grid size-5 place-items-center rounded-[6px] text-[10px] font-semibold text-white">
-                {item.monogram}
+              <span aria-hidden className="experience-bubble">
+                <span className="experience-bubble-plus" />
               </span>
             </span>
 
