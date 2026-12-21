@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EducationRouteImport } from './routes/education'
 import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as GlassLabRouteImport } from './routes/glass-lab'
 import { Route as MotionLabRouteImport } from './routes/motion-lab'
 import { Route as PrintRouteImport } from './routes/print'
 import { Route as SkillsRouteImport } from './routes/skills'
@@ -44,6 +45,11 @@ const EducationRoute = EducationRouteImport.update({
 const ExperienceRoute = ExperienceRouteImport.update({
   id: '/experience',
   path: '/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GlassLabRoute = GlassLabRouteImport.update({
+  id: '/glass-lab',
+  path: '/glass-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MotionLabRoute = MotionLabRouteImport.update({
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
+  '/glass-lab': typeof GlassLabRoute
   '/motion-lab': typeof MotionLabRoute
   '/print': typeof PrintRoute
   '/skills': typeof SkillsRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
+  '/glass-lab': typeof GlassLabRoute
   '/motion-lab': typeof MotionLabRoute
   '/print': typeof PrintRoute
   '/skills': typeof SkillsRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/education': typeof EducationRoute
   '/experience': typeof ExperienceRoute
+  '/glass-lab': typeof GlassLabRoute
   '/motion-lab': typeof MotionLabRoute
   '/print': typeof PrintRoute
   '/skills': typeof SkillsRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/education'
     | '/experience'
+    | '/glass-lab'
     | '/motion-lab'
     | '/print'
     | '/skills'
@@ -138,6 +148,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/education'
     | '/experience'
+    | '/glass-lab'
     | '/motion-lab'
     | '/print'
     | '/skills'
@@ -151,6 +162,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/education'
     | '/experience'
+    | '/glass-lab'
     | '/motion-lab'
     | '/print'
     | '/skills'
@@ -165,6 +177,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EducationRoute: typeof EducationRoute
   ExperienceRoute: typeof ExperienceRoute
+  GlassLabRoute: typeof GlassLabRoute
   MotionLabRoute: typeof MotionLabRoute
   PrintRoute: typeof PrintRoute
   SkillsRoute: typeof SkillsRoute
@@ -208,6 +221,13 @@ declare module '@tanstack/react-router' {
       path: '/experience'
       fullPath: '/experience'
       preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/glass-lab': {
+      id: '/glass-lab'
+      path: '/glass-lab'
+      fullPath: '/glass-lab'
+      preLoaderRoute: typeof GlassLabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/motion-lab': {
@@ -261,6 +281,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EducationRoute: EducationRoute,
   ExperienceRoute: ExperienceRoute,
+  GlassLabRoute: GlassLabRoute,
   MotionLabRoute: MotionLabRoute,
   PrintRoute: PrintRoute,
   SkillsRoute: SkillsRoute,
