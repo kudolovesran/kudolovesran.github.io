@@ -104,8 +104,12 @@ export function SiteNav() {
             {marker && (
               <span
                 aria-hidden
-                className="nav-marker pointer-events-none absolute h-[2px] bg-[#ff6b2c]"
-                style={{ left: marker.left, width: marker.width, top: marker.top }}
+                className="nav-marker pointer-events-none absolute left-0 h-[2px] bg-[#ff6b2c]"
+                style={{
+                  width: marker.width,
+                  top: marker.top,
+                  transform: `translate3d(${marker.left}px, 0, 0)`,
+                }}
               />
             )}
           </nav>
