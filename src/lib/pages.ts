@@ -30,7 +30,7 @@ export const PAGES: PageMeta[] = [
     label: '经历',
     en: 'Experience',
     no: '02',
-    blurb: '从机票方案到外贸跟单，四段经历走的其实是同一条链路。',
+    blurb: '从外贸跟单到机票方案，四段经历走的其实是同一条链路。',
   },
   {
     id: 'work',
