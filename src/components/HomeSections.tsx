@@ -62,6 +62,14 @@ const EXPERIENCE_COVERS = [
   'from-[#fbbf24] via-[#fb923c] to-[#f43f5e]',
 ]
 
+/** 画框边缘的色散：取每张封面的两端色，让玻璃边缘跟卡片内容呼应 */
+const EXPERIENCE_FRAME_TINTS = [
+  ['#a855f7', '#ec4899'],
+  ['#f472b6', '#fb7185'],
+  ['#38bdf8', '#6366f1'],
+  ['#fbbf24', '#f43f5e'],
+]
+
 export function ExperienceList({ items }: { items: Experience[] }) {
   const listRef = useRef<HTMLOListElement>(null)
   const [progress, setProgress] = useState(0)
@@ -146,62 +154,74 @@ export function ExperienceList({ items }: { items: Experience[] }) {
               </span>
             </span>
 
-            <article className="exp-card glass-card relative overflow-hidden rounded-2xl border p-2.5">
-              <div
-                className={cn(
-                  'exp-cover relative flex h-32 flex-col justify-between overflow-hidden rounded-xl bg-gradient-to-br p-5 sm:h-36 sm:p-6',
-                  EXPERIENCE_COVERS[index % EXPERIENCE_COVERS.length],
-                )}
-              >
-                <span aria-hidden className="exp-cover-grid absolute inset-0" />
-                <span
-                  aria-hidden
-                  className="exp-cover-index pointer-events-none absolute -right-2 -bottom-8 font-display text-[7rem] leading-none text-white/15"
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-
-                <p className="relative w-fit rounded-full bg-black/20 px-2.5 py-1 font-mono text-[9px] tracking-[0.22em] text-white/85 uppercase backdrop-blur-sm">
-                  经历 {String(index + 1).padStart(2, '0')}
-                </p>
-
-                <p className="exp-cover-role relative max-w-[85%] font-display text-[clamp(1.6rem,3vw,2.1rem)] leading-none text-white">
-                  {item.role}
-                </p>
-              </div>
-
-              <div className="px-3 pt-4 pb-3 sm:px-4">
-                <h3 className="experience-title bg-clip-text text-[clamp(1.3rem,2.2vw,1.7rem)] leading-tight font-semibold tracking-[-0.02em] text-transparent">
-                  {item.company}
-                </h3>
-
-                <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-ink-2">
-                  <span className="font-mono text-[11px] text-ink-3">{item.period}</span>
-                  <span className="h-3 w-px bg-line-strong" />
-                  <span className="font-mono text-[11px] text-ink-3">{item.location}</span>
-                </p>
-
-                <ul className="mt-4 divide-y divide-dashed divide-line">
-                  {item.highlights.map((highlight) => (
-                    <li
-                      key={highlight}
-                      className="flex gap-3 py-2.5 text-[13.5px] leading-relaxed text-ink-2"
+            <article
+              className="exp-card relative"
+              style={
+                {
+                  '--frame-a': EXPERIENCE_FRAME_TINTS[index % 4][0],
+                  '--frame-b': EXPERIENCE_FRAME_TINTS[index % 4][1],
+                } as CSSProperties
+              }
+            >
+              <div className="liquid-frame">
+                <div className="liquid-frame-inner">
+                  <div
+                    className={cn(
+                      'exp-cover relative flex h-32 flex-col justify-between overflow-hidden rounded-[14px] bg-gradient-to-br p-5 sm:h-36 sm:p-6',
+                      EXPERIENCE_COVERS[index % EXPERIENCE_COVERS.length],
+                    )}
+                  >
+                    <span aria-hidden className="exp-cover-grid absolute inset-0" />
+                    <span
+                      aria-hidden
+                      className="exp-cover-index pointer-events-none absolute -right-2 -bottom-8 font-display text-[7rem] leading-none text-white/15"
                     >
-                      <span
-                        className="experience-dash mt-2 h-px w-3 shrink-0"
-                        aria-hidden
-                      />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {item.keywords.map((keyword) => (
-                    <Badge key={keyword} variant="chip">
-                      {keyword}
-                    </Badge>
-                  ))}
+                    <p className="relative w-fit rounded-full bg-black/20 px-2.5 py-1 font-mono text-[9px] tracking-[0.22em] text-white/85 uppercase backdrop-blur-sm">
+                      经历 {String(index + 1).padStart(2, '0')}
+                    </p>
+
+                    <p className="exp-cover-role relative max-w-[85%] font-display text-[clamp(1.6rem,3vw,2.1rem)] leading-none text-white">
+                      {item.role}
+                    </p>
+                  </div>
+
+                  <div className="px-3 pt-4 pb-3 sm:px-4">
+                    <h3 className="experience-title bg-clip-text text-[clamp(1.3rem,2.2vw,1.7rem)] leading-tight font-semibold tracking-[-0.02em] text-transparent">
+                      {item.company}
+                    </h3>
+
+                    <p className="mt-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-ink-2">
+                      <span className="font-mono text-[11px] text-ink-3">{item.period}</span>
+                      <span className="h-3 w-px bg-line-strong" />
+                      <span className="font-mono text-[11px] text-ink-3">{item.location}</span>
+                    </p>
+
+                    <ul className="mt-4 divide-y divide-dashed divide-line">
+                      {item.highlights.map((highlight) => (
+                        <li
+                          key={highlight}
+                          className="flex gap-3 py-2.5 text-[13.5px] leading-relaxed text-ink-2"
+                        >
+                          <span
+                            className="experience-dash mt-2 h-px w-3 shrink-0"
+                            aria-hidden
+                          />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {item.keywords.map((keyword) => (
+                        <Badge key={keyword} variant="chip">
+                          {keyword}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
