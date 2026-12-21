@@ -5,7 +5,14 @@ import { ProjectCard } from './ProjectCard'
 import type { Project } from '../data/resume'
 import { cn } from '../lib/cn'
 import { BlurFade } from './magic/blur-fade'
-import { CheckIcon, CopyIcon, GlobeIcon, MailIcon } from './Icons'
+import {
+  CheckIcon,
+  CopyIcon,
+  GlobeIcon,
+  MailIcon,
+  MapPinIcon,
+  PhoneIcon,
+} from './Icons'
 import { PhoneReveal } from './PhoneReveal'
 import { Badge } from './ui/badge'
 import { Button } from './ui/button'
@@ -440,7 +447,7 @@ export function ContactBody({ profile }: { profile: Profile }) {
 
         <div className="no-print mt-5 flex flex-wrap items-center gap-2">
           <ShineButton asChild>
-            <a href={`mailto:${profile.email}`}>
+            <a href={`mailto:${profile.email}`} style={{ fontSize: '13px' }}>
               <MailIcon className="size-4" />
               {profile.email}
             </a>
@@ -464,19 +471,30 @@ export function ContactBody({ profile }: { profile: Profile }) {
         </div>
 
         <dl className="mt-7 grid gap-2 border-t border-line pt-4 font-mono text-[11px] text-ink-3 sm:grid-cols-3">
-          <div>
-            <dt className="inline text-ink-3">[电话] </dt>
-            <dd className="inline text-ink-2">
+          <div className="flex items-center gap-2">
+            <dt className="text-ink-3">
+              <PhoneIcon className="size-3.5" />
+              <span className="sr-only">电话</span>
+            </dt>
+            <dd className="text-[12px] text-ink-2">
               <PhoneReveal phone={profile.phone} />
             </dd>
           </div>
-          <div>
-            <dt className="inline text-ink-3">[坐标] </dt>
-            <dd className="inline text-ink-2">{profile.location}</dd>
+          <div className="flex items-center gap-2">
+            <dt className="text-ink-3">
+              <MapPinIcon className="size-3.5" />
+              <span className="sr-only">坐标</span>
+            </dt>
+            <dd className="text-[12px] text-ink-2">{profile.location}</dd>
           </div>
-          <div>
-            <dt className="inline text-ink-3">[状态] </dt>
-            <dd className="inline text-ink-2">{profile.status}</dd>
+          <div className="flex items-center gap-2">
+            <dt className="text-ink-3">
+              <span className="grid size-3.5 place-items-center">
+                <span className="size-1.5 rounded-full bg-[#22d3ee] shadow-[0_0_0_3px_rgba(34,211,238,0.16)]" />
+              </span>
+              <span className="sr-only">状态</span>
+            </dt>
+            <dd className="text-[12px] text-ink-2">{profile.status}</dd>
           </div>
         </dl>
       </div>

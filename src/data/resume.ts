@@ -86,7 +86,7 @@ export const resume: Resume = {
     role: '工作流维护',
     tagline: '把重复的环节，做成可复用的流程。',
     location: '福建 · 厦门',
-    email: '920201535@qq.com',
+    email: 'christine_qi0701@163.com',
     phone: '151 7372 0911',
     website: '',
     websiteLabel: '',

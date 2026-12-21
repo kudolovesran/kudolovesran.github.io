@@ -4,7 +4,7 @@ export const landing = {
   role: '工作流维护',
   location: '福建 · 厦门',
   age: '24',
-  email: '920201535@qq.com',
+  email: 'christine_qi0701@163.com',
   phone: '151 7372 0911',
   status: '就职机会开放',
   headline: ['把重复的事，', '做成稳定的流程。'],
