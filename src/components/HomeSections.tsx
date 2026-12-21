@@ -56,18 +56,18 @@ export function AboutBody({ profile }: { profile: Profile }) {
 }
 
 const EXPERIENCE_COVERS = [
-  'from-[#7c3aed] via-[#c026d3] to-[#f43f5e]',
-  'from-[#f472b6] via-[#ec4899] to-[#fb7185]',
-  'from-[#22d3ee] via-[#3b82f6] to-[#6366f1]',
-  'from-[#fbbf24] via-[#fb923c] to-[#f43f5e]',
+  'from-[#f97316] via-[#ec4899] to-[#8b5cf6]',
+  'from-[#ec4899] via-[#8b5cf6] to-[#4f46e5]',
+  'from-[#8b5cf6] via-[#4f46e5] to-[#0ea5e9]',
+  'from-[#4f46e5] via-[#0ea5e9] to-[#06b6d4]',
 ]
 
-/** 画框边缘的色散：取每张封面的两端色，让玻璃边缘跟卡片内容呼应 */
+/** 画框的色散：整页按「橙 → 粉 → 紫 → 蓝 → 青」递进，和首屏标题同一条光谱 */
 const EXPERIENCE_FRAME_TINTS = [
-  ['#a855f7', '#ec4899'],
-  ['#f472b6', '#fb7185'],
-  ['#38bdf8', '#6366f1'],
-  ['#fbbf24', '#f43f5e'],
+  ['#f97316', '#ec4899', '#8b5cf6'],
+  ['#ec4899', '#8b5cf6', '#4f46e5'],
+  ['#8b5cf6', '#4f46e5', '#0ea5e9'],
+  ['#4f46e5', '#0ea5e9', '#06b6d4'],
 ]
 
 export function ExperienceList({ items }: { items: Experience[] }) {
@@ -160,6 +160,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                 {
                   '--frame-a': EXPERIENCE_FRAME_TINTS[index % 4][0],
                   '--frame-b': EXPERIENCE_FRAME_TINTS[index % 4][1],
+                  '--frame-c': EXPERIENCE_FRAME_TINTS[index % 4][2],
                 } as CSSProperties
               }
             >
