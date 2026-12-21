@@ -351,7 +351,11 @@ export function EducationBody({
     <div className="space-y-3">
       {education.map((item, index) => {
         const card = (
-          <Card key={item.school} className="edu-card relative overflow-hidden p-5">
+          <Card
+            key={item.school}
+            className="edu-card glass-panel relative overflow-hidden p-5"
+          >
+            <span aria-hidden className="edu-sheen" />
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h3 className="edu-school flex items-center gap-2 font-semibold tracking-tight">
                 <span className="edu-dot size-1.5 rounded-full bg-brand" aria-hidden />
