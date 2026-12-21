@@ -225,7 +225,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                       aria-hidden
                       className="exp-cover-index pointer-events-none absolute -right-2 -bottom-8 font-display text-[7rem] leading-none text-white/15"
                     >
-                      {String(index + 1).padStart(2, '0')}
+                      {String(items.length - index).padStart(2, '0')}
                     </span>
 
                     <p className="relative w-fit rounded-full bg-black/20 px-2.5 py-1 font-mono text-[9px] tracking-[0.22em] text-white/85 backdrop-blur-sm">
