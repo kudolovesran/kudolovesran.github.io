@@ -107,7 +107,7 @@ export const resume: Resume = {
     ],
     traits: [
       {
-        title: '稳定',
+        title: '干练',
         text: '灵活变通，头脑冷静，抗压能力强，擅长处置突发事件和统筹协商。',
       },
       {
