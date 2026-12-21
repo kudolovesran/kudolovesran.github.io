@@ -54,7 +54,7 @@ export const PAGES: PageMeta[] = [
     label: '教育',
     en: 'Education',
     no: '05',
-    blurb: '商务英语本科，以及英语与跨文化沟通相关的证书。',
+    blurb: '商务英语本科背景，四年系统夯实英语读写、外贸实务与跨文化沟通能力。',
   },
   {
     id: 'contact',
