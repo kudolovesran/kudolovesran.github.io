@@ -4,7 +4,7 @@ import { resume } from '../data/resume'
 import { cn } from '../lib/cn'
 import { openPalette } from '../lib/palette'
 import { findPageByPath, PAGES } from '../lib/pages'
-import { MenuIcon, SearchIcon } from './Icons'
+import { HomeIcon, MenuIcon, SearchIcon } from './Icons'
 import { ScrollProgress } from './ScrollProgress'
 import { Button } from './ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from './ui/sheet'
@@ -58,8 +58,8 @@ export function SiteNav() {
       <div className="relative">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5 sm:px-6">
           <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="返回首页">
-            <span className="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-[#ff6b2c] to-[#a78bfa] text-sm font-semibold text-black">
-              {resume.profile.name.slice(0, 1)}
+            <span className="grid size-8 place-items-center rounded-[10px] border border-white/25 bg-[linear-gradient(150deg,rgba(190,205,255,0.34),rgba(120,140,200,0.14))] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_6px_14px_-8px_rgba(0,0,0,0.8)] backdrop-blur-md">
+              <HomeIcon className="size-4" />
             </span>
             <span className="flex items-baseline gap-2">
               <span className="text-sm font-semibold tracking-tight text-white">
@@ -85,7 +85,7 @@ export function SiteNav() {
                   data-nav-id={page.id}
                   aria-current={on ? 'page' : undefined}
                   className={cn(
-                    'group relative rounded-full px-3.5 py-1.5 font-mono text-[12px] tracking-[0.12em] uppercase transition-colors duration-200',
+                    'group relative rounded-full px-3.5 py-1.5 font-mono text-[12px] font-semibold tracking-[0.12em] uppercase transition-colors duration-200',
                     on ? 'text-white' : 'text-white/45 hover:text-white',
                   )}
                 >
@@ -114,7 +114,7 @@ export function SiteNav() {
             <button
               type="button"
               onClick={openPalette}
-              className="flex items-center gap-2 rounded-full border border-white/15 bg-transparent py-1.5 pr-2 pl-3 font-mono text-[10px] tracking-[0.1em] text-white/45 uppercase transition hover:border-white/40 hover:text-white"
+              className="flex items-center gap-2 rounded-full border border-white/15 bg-transparent py-1.5 pr-2 pl-3 font-mono text-[10px] font-semibold tracking-[0.1em] text-white/45 uppercase transition hover:border-white/40 hover:text-white"
               aria-label="打开搜索面板"
             >
               <SearchIcon className="size-3.5" />
@@ -127,7 +127,7 @@ export function SiteNav() {
             <Button
               asChild
               variant="outline"
-              className="hidden h-9 rounded-full border-white/20 bg-transparent px-4 font-mono text-[10px] tracking-[0.1em] text-white/65 hover:border-white/60 hover:bg-white/5 hover:text-white sm:inline-flex"
+              className="hidden h-9 rounded-full border-white/20 bg-transparent px-4 font-mono text-[10px] font-semibold tracking-[0.1em] text-white/65 hover:border-white/60 hover:bg-white/5 hover:text-white sm:inline-flex"
             >
               <Link to="/print" search={{ auto: true }}>
                 下载 PDF
@@ -150,8 +150,8 @@ export function SiteNav() {
                 <SheetTitle className="sr-only">页面导航</SheetTitle>
 
                 <div className="flex items-center gap-2.5 border-b border-white/10 px-5 py-4 pr-16">
-                  <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-[#ff6b2c] to-[#a78bfa] text-sm font-semibold text-black">
-                    {resume.profile.name.slice(0, 1)}
+                  <span className="grid size-9 place-items-center rounded-[11px] border border-white/25 bg-[linear-gradient(150deg,rgba(190,205,255,0.34),rgba(120,140,200,0.14))] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_6px_14px_-8px_rgba(0,0,0,0.8)] backdrop-blur-md">
+                    <HomeIcon className="size-[18px]" />
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-white">

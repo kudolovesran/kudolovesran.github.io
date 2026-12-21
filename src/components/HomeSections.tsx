@@ -221,8 +221,8 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                       {String(index + 1).padStart(2, '0')}
                     </span>
 
-                    <p className="relative w-fit rounded-full bg-black/20 px-2.5 py-1 font-mono text-[9px] tracking-[0.22em] text-white/85 uppercase backdrop-blur-sm">
-                      经历 {String(index + 1).padStart(2, '0')}
+                    <p className="relative w-fit rounded-full bg-black/20 px-2.5 py-1 font-mono text-[9px] tracking-[0.22em] text-white/85 backdrop-blur-sm">
+                      No.{items.length - index}
                     </p>
 
                     <p className="exp-cover-role relative max-w-[85%] font-display text-[clamp(1.6rem,3vw,2.1rem)] leading-none text-white">

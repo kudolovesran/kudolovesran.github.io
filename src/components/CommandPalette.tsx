@@ -284,16 +284,12 @@ export function CommandPalette() {
             <kbd className="kbd">↵</kbd>
             执行
           </span>
-          <span className="ml-auto flex items-center gap-1.5 text-brand">
-            {flash ? (
-              <>
-                <CheckIcon className="size-3" />
-                {flash}
-              </>
-            ) : (
-              '在线简历'
-            )}
-          </span>
+          {flash && (
+            <span className="ml-auto flex items-center gap-1.5 text-brand">
+              <CheckIcon className="size-3" />
+              {flash}
+            </span>
+          )}
         </div>
       </div>
     </div>

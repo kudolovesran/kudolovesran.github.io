@@ -12,6 +12,18 @@ const base = {
   'aria-hidden': true,
 }
 
+export function HomeIcon({ className = 'size-4' }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <path
+        fill="currentColor"
+        d="M12 3 3 11.2c-.6.5-.1 1.5.7 1.3l.8-.3V20a1 1 0 0 0 1 1h4.3v-5h4.4v5H18a1 1 0 0 0 1-1v-7.8l.8.3c.8.2 1.3-.8.7-1.3L12 3Z"
+      />
+      <rect x="10" y="16" width="4" height="5" rx="0.6" fill="rgba(15,23,42,.6)" />
+    </svg>
+  )
+}
+
 export function SearchIcon({ className = 'size-4' }: IconProps) {
   return (
     <svg {...base} className={className}>
