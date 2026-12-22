@@ -47,22 +47,24 @@ function RootLayout() {
   return (
     <div className="relative flex min-h-dvh flex-col">
       <HeadContent />
-      {!isLanding && <div aria-hidden className="site-backdrop" />}
       <div aria-hidden className="global-grid">
         <CursorGrid
           cellSize={60}
-          color="#ffffff"
+          color="#9a9aa5"
+          gridColor="#9a9aa5"
           highlight="area"
           gridStyle="lines"
-          radius={140}
-          holdTime={400}
-          fadeDuration={800}
-          fillOpacity={0.06}
-          gridOpacity={0.08}
-          spotlight={0.6}
+          radius={120}
+          holdTime={300}
+          fadeDuration={700}
+          fillOpacity={0.03}
+          gridOpacity={0.05}
+          maxOpacity={0.38}
+          spotlight={0.35}
           clickPulse
         />
       </div>
+      {!isLanding && <div aria-hidden className="site-backdrop" />}
       <ScrollToTop />
       <SiteNav />
       <main className="flex-1 pt-16">

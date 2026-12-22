@@ -1148,13 +1148,16 @@ html {
 /* ---------- 编辑部 / 技术图纸风格 ---------- */
 
 /* 子页与主页的网格统一由全局 CursorGrid 提供 */
+body {
+  background-color: var(--c-bg);
+}
 
 .site-backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: var(--c-bg);
+  background-color: transparent;
   background-image:
     radial-gradient(
       74% 52% at 8% -6%,
