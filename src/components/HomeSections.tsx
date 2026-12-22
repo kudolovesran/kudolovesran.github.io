@@ -202,21 +202,21 @@ export function ExperienceList({ items }: { items: Experience[] }) {
               }
             >
               <div className="liquid-frame">
-                <GlassRefraction
-                  snapshot={glassSnapshot}
-                  viewport
-                  radius={20}
-                  blur={7}
-                  edgeStrength={20}
-                  rimStrength={8}
-                  darken={0.42}
-                  enabled={glassHovered === index}
-                  className="absolute inset-0 z-0"
-                />
                 <div className="liquid-frame-inner">
+                  <GlassRefraction
+                    snapshot={glassSnapshot}
+                    viewport
+                    radius={18}
+                    blur={7}
+                    edgeStrength={20}
+                    rimStrength={8}
+                    darken={0.42}
+                    enabled={glassHovered === index}
+                    className="absolute inset-0 z-0"
+                  />
                   <div
                     className={cn(
-                      'exp-cover relative flex h-32 flex-col justify-between overflow-hidden rounded-[15px] bg-gradient-to-br p-5 sm:h-36 sm:p-6',
+                      'exp-cover relative z-10 flex h-32 flex-col justify-between overflow-hidden rounded-[15px] bg-gradient-to-br p-5 sm:h-36 sm:p-6',
                       EXPERIENCE_COVERS[index % EXPERIENCE_COVERS.length],
                     )}
                   >
@@ -237,7 +237,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                     </p>
                   </div>
 
-                  <div className="px-3 pt-4 pb-3 sm:px-4">
+                  <div className="relative z-10 px-3 pt-4 pb-3 sm:px-4">
                     <h3 className="experience-title bg-clip-text text-[clamp(1.3rem,2.2vw,1.7rem)] leading-tight font-semibold tracking-[-0.02em] text-transparent">
                       {item.company}
                     </h3>
