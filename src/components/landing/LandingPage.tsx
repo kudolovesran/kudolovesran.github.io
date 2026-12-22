@@ -159,7 +159,6 @@ export function LandingPage() {
     <div id="top" className="landing">
       <main>
         <section className="landing-hero relative overflow-hidden pt-32 pb-16 sm:pt-36 lg:pt-44">
-          <div aria-hidden className="landing-grid absolute inset-0" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
             <motion.div
               initial={reduce ? false : 'hidden'}

@@ -1147,18 +1147,7 @@ html {
 
 /* ---------- 编辑部 / 技术图纸风格 ---------- */
 
-body {
-  background-image:
-    linear-gradient(to right, var(--c-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--c-line) 1px, transparent 1px);
-  background-size: 80px 80px;
-  background-attachment: fixed;
-}
-
-/* 子页：网格与渐变从顶部铺开，向下融进黑色背景；主页沿用上面的原始背景 */
-body:not(:has(.landing)) {
-  background-image: none;
-}
+/* 子页与主页的网格统一由全局 CursorGrid 提供 */
 
 .site-backdrop {
   position: fixed;
@@ -1189,26 +1178,16 @@ body:not(:has(.landing)) {
     );
 }
 
-.site-backdrop::before {
-  content: '';
-  position: absolute;
+/* 全局交互网格：铺在渐变之上、内容之下 */
+.global-grid {
+  position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(to right, var(--c-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--c-line) 1px, transparent 1px);
-  background-size: 80px 80px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 100% 84% at 50% -12%,
-    #000 12%,
-    rgba(0, 0, 0, 0.55) 55%,
-    transparent 92%
-  );
-  mask-image: radial-gradient(
-    ellipse 100% 84% at 50% -12%,
-    #000 12%,
-    rgba(0, 0, 0, 0.55) 55%,
-    transparent 92%
-  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.global-grid .cursor-grid {
+  height: 100%;
 }
 
 /* 名字不再用渐变动画，回到纯黑大字 */
@@ -1713,6 +1692,10 @@ html:has(.landing) {
   }
 
   .site-backdrop {
+    display: none !important;
+  }
+
+  .global-grid {
     display: none !important;
   }
 

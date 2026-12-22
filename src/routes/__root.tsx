@@ -10,6 +10,7 @@ import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import { resumeQueryOptions } from '../api/resume'
 import { CommandPalette } from '../components/CommandPalette'
+import { CursorGrid } from '../components/CursorGrid'
 import { SiteNav } from '../components/SiteNav'
 import { Button } from '../components/ui/button'
 import { initTheme } from '../lib/theme'
@@ -47,6 +48,21 @@ function RootLayout() {
     <div className="relative flex min-h-dvh flex-col">
       <HeadContent />
       {!isLanding && <div aria-hidden className="site-backdrop" />}
+      <div aria-hidden className="global-grid">
+        <CursorGrid
+          cellSize={60}
+          color="#ffffff"
+          highlight="area"
+          gridStyle="lines"
+          radius={140}
+          holdTime={400}
+          fadeDuration={800}
+          fillOpacity={0.06}
+          gridOpacity={0.08}
+          spotlight={0.6}
+          clickPulse
+        />
+      </div>
       <ScrollToTop />
       <SiteNav />
       <main className="flex-1 pt-16">
